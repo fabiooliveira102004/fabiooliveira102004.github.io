@@ -1,9 +1,11 @@
-/* Comportamento do site: língua, scroll suave, entradas e animações ligadas ao scroll.
-   Autor: Fábio Daniel Araújo Oliveira. Sem bibliotecas externas. */
+/* Comportamento do site: língua, cor de cada secção, scroll suave, percurso horizontal,
+   teste de reação e animações ligadas ao scroll. Autor: Fábio Daniel Araújo Oliveira. Sem bibliotecas externas. */
 (function () {
   const root = document.documentElement;
+  const body = document.body;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const wide = matchMedia('(min-width: 1001px)');
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -14,15 +16,17 @@
   const altNodes = $$('[data-i18n-alt]');
   const PT = new Map(textNodes.map((el) => [el, el.textContent.trim()]));
   const PT_ALT = new Map(altNodes.map((el) => [el, el.getAttribute('alt')]));
+  let lang = 'pt';
 
   // Parte um título em palavras para cada uma entrar por baixo de uma máscara
   function split(el) {
-    const words = el.textContent.trim().split(/\s+/);
+    const words = el.textContent.trim().split(/[ \t\r\n]+/);
     el.setAttribute('aria-label', words.join(' '));
     el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ');
   }
 
-  function setLang(lang) {
+  function setLang(next) {
+    lang = next;
     const en = lang === 'en';
     for (const el of textNodes) {
       const key = el.dataset.i18n;
@@ -38,53 +42,89 @@
     btn.setAttribute('aria-label', en ? 'Mudar para português' : 'Change language to English');
     for (const a of cvLinks) a.href = `assets/cv/CV_FabioOliveira_${en ? 'EN' : 'PT'}.pdf`;
     try { localStorage.setItem('lang', lang); } catch (_) { /* modo privado */ }
+    game.reset();
   }
+
+  /* ---------- Teste de reação com as luzes da F1 ---------- */
+  const game = (function () {
+    const box = $('#game');
+    const lights = $('.lights', box);
+    const msg = $('#game-msg');
+    const go = $('#game-btn');
+    const bestEl = $('#best');
+    const T = {
+      pt: { start: 'Começar', wait: 'Espera…', now: 'Agora!', again: 'Outra vez', idle: 'Carrega quando as luzes se apagarem.', early: 'Partida falsa. Carregaste antes de as luzes se apagarem.', result: (ms) => `<b>${ms} ms</b>${ms < 250 ? ' Isso é tempo de piloto.' : ms < 350 ? ' Nada mal.' : ' Dá para melhorar.'}` },
+      en: { start: 'Start', wait: 'Wait…', now: 'Now!', again: 'Again', idle: 'Click when the lights go out.', early: 'Jump start. You clicked before the lights went out.', result: (ms) => `<b>${ms} ms</b>${ms < 250 ? ' That is driver pace.' : ms < 350 ? ' Not bad.' : ' Room to improve.'}` },
+    };
+    let state = 'idle'; let timers = []; let outAt = 0; let best = null;
+    try { best = Number(localStorage.getItem('best')) || null; } catch (_) { /* sem armazenamento */ }
+    const t = () => T[lang] || T.pt;
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const showBest = () => { bestEl.textContent = best ? `${best} ms` : '—'; };
+
+    function reset() {
+      clear(); state = 'idle';
+      lights.dataset.on = '0'; lights.classList.remove('go');
+      msg.textContent = t().idle; go.textContent = t().start; showBest();
+    }
+    function start() {
+      clear(); state = 'lights';
+      lights.classList.remove('go'); lights.dataset.on = '0';
+      msg.textContent = t().wait; go.textContent = t().now;
+      for (let i = 1; i <= 5; i++) timers.push(setTimeout(() => { lights.dataset.on = String(i); }, i * 900));
+      const delay = 4500 + 200 + Math.random() * 2600;
+      timers.push(setTimeout(() => { lights.dataset.on = '0'; outAt = performance.now(); state = 'out'; }, delay));
+    }
+    function press() {
+      if (state === 'idle' || state === 'done') return start();
+      if (state === 'lights') { clear(); state = 'done'; lights.dataset.on = '0'; msg.textContent = t().early; go.textContent = t().again; return; }
+      if (state === 'out') {
+        const ms = Math.round(performance.now() - outAt);
+        state = 'done'; lights.classList.add('go');
+        if (!best || ms < best) { best = ms; try { localStorage.setItem('best', String(ms)); } catch (_) { /* sem armazenamento */ } }
+        msg.innerHTML = t().result(ms); go.textContent = t().again; showBest();
+      }
+    }
+    go.addEventListener('pointerdown', (e) => { e.preventDefault(); press(); });
+    go.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(); } });
+    return { reset };
+  })();
 
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (_) { /* modo privado */ }
-  const start = saved || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
-  setLang(start);
-  btn.addEventListener('click', () => setLang(root.lang === 'en' ? 'pt' : 'en'));
+  setLang(saved || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en'));
+  btn.addEventListener('click', () => setLang(lang === 'en' ? 'pt' : 'en'));
 
-  /* ---------- Cortina de entrada e abertura ---------- */
-  const intro = $('.intro');
-  const count = $('.intro-count span');
-  let opened = false;
-  function open() {
-    if (opened) return;
-    opened = true;
-    count.textContent = '100';
-    intro.classList.add('done');
-    setTimeout(() => document.body.classList.add('loaded'), 350);
-    setTimeout(() => intro.classList.add('gone'), 1100);
-  }
-  if (reduce) { intro.classList.add('gone'); document.body.classList.add('loaded'); opened = true; }
-  else {
-    const t0 = performance.now();
-    const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    let fontsOk = false;
-    ready.then(() => { fontsOk = true; });
-    (function tick(now) {
-      if (opened) return;
-      const p = Math.min(1, (now - t0) / 1100);
-      const eased = 1 - Math.pow(1 - p, 3);
-      count.textContent = String(Math.round(eased * 100));
-      if (p >= 1 && fontsOk) open(); else requestAnimationFrame(tick);
-    })(t0);
-    setTimeout(open, 2500); // nunca fica preso
-  }
+  /* ---------- Letras do nome, cada uma reage ao rato ---------- */
+  $$('.letters').forEach((el) => {
+    el.innerHTML = [...el.textContent].map((c) => `<span class="ch">${c}</span>`).join('');
+  });
+
+  /* ---------- Entrada: o nome sobe e a foto abre, sem ecrã de carregamento ---------- */
+  const enter = () => requestAnimationFrame(() => body.classList.add('loaded'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(enter); else enter();
+  setTimeout(enter, 900);
+
+  /* ---------- Cor de fundo muda com a secção ---------- */
+  const themed = $$('[data-theme]');
+  body.dataset.theme = themed[0].dataset.theme;
+  const themeSpy = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) body.dataset.theme = e.target.dataset.theme;
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  themed.forEach((s) => themeSpy.observe(s));
 
   /* ---------- Entradas ao fazer scroll ---------- */
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   $$('[data-split], .reveal, .huge, .pcard-media, .pcard-text').forEach((el) => seen.observe(el));
-  // Etiquetas e listas entram uma a uma
-  $$('.chips, .stack-grid ul').forEach((list) => [...list.children].forEach((li, i) => li.style.setProperty('--c', i)));
-  // Elementos lado a lado entram um a seguir ao outro
-  $$('.principles, .stack-grid, .also, .links').forEach((group) => {
-    [...group.children].forEach((c, i) => c.style.setProperty('--d', `${i * 0.08}s`));
+  $$('.principles, .also, .links, .stack-rows, .skills-grid').forEach((group) => {
+    [...group.children].forEach((c, i) => c.style.setProperty('--d', `${i * 0.07}s`));
   });
+  $$('.pills, .chips').forEach((list) => [...list.children].forEach((li, i) => {
+    li.style.setProperty('--c', i);
+    li.style.setProperty('--r', `${(Math.random() * 8 - 4).toFixed(1)}deg`);
+  }));
 
   /* ---------- Secção ativa no menu ---------- */
   const navLinks = $$('nav a');
@@ -97,12 +137,9 @@
   navLinks.forEach((a) => { const s = $(a.getAttribute('href')); if (s) spy.observe(s); });
 
   /* ---------- Scroll suave com a roda do rato ---------- */
-  const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
-  let target = scrollY;
-  let current = scrollY;
-  let smoothing = false;
+  const maxScroll = () => root.scrollHeight - innerHeight;
+  let target = scrollY; let current = scrollY; let smoothing = false;
   const useSmooth = !reduce && finePointer;
-
   if (useSmooth) {
     root.classList.add('smooth');
     addEventListener('wheel', (e) => {
@@ -114,47 +151,63 @@
       smoothing = true;
     }, { passive: false });
   }
-
-  // Links internos: deslizam até à secção
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const id = a.getAttribute('href');
     const el = id.length > 1 ? $(id) : null;
     if (!el) return;
     e.preventDefault();
-    const y = id === '#inicio' ? 0 : el.getBoundingClientRect().top + scrollY - 70;
+    const y = id === '#inicio' ? 0 : el.getBoundingClientRect().top + scrollY - (id === '#percurso' ? 0 : 70);
     if (useSmooth) { current = scrollY; target = Math.min(maxScroll(), y); smoothing = true; }
     else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     history.replaceState(null, '', id);
-    if (id === '#conteudo') el.focus?.();
   }));
+
+  /* ---------- Percurso horizontal: a altura da secção dá o caminho a percorrer ---------- */
+  const path = $('#percurso');
+  const htrack = $('.htrack');
+  const steps = $$('.step', htrack);
+  const car = $('.car');
+  const lapN = $('.lap-n');
+  let travel = 0;
+  function sizePath() {
+    if (wide.matches && !reduce) {
+      travel = Math.max(0, htrack.scrollWidth - innerWidth);
+      path.style.height = `${travel + innerHeight}px`;
+    } else { travel = 0; path.style.height = ''; htrack.style.transform = ''; }
+  }
+  addEventListener('resize', sizePath);
+  addEventListener('load', sizePath);
+  sizePath();
 
   /* ---------- Faixa de tecnologias ---------- */
   const track = $('.marquee-track');
-  track.innerHTML += track.innerHTML; // repetida para dar a volta sem salto
+  track.innerHTML += track.innerHTML;
   let mx = 0;
 
-  /* ---------- Cursor ---------- */
+  /* ---------- Cursor, foto que inclina e rotas que seguem o rato ---------- */
   let cursor = null; let cx = -100; let cy = -100; let tx = -100; let ty = -100;
+  const tilt = $('.tilt'); const net = $('.net-lines');
   if (finePointer && !reduce) {
     cursor = document.createElement('div');
     cursor.className = 'cursor';
-    document.body.appendChild(cursor);
-    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; cursor.classList.add('on'); }, { passive: true });
+    body.appendChild(cursor);
+    addEventListener('pointermove', (e) => {
+      tx = e.clientX; ty = e.clientY; cursor.classList.add('on');
+      if (scrollY < innerHeight) {
+        const nx = e.clientX / innerWidth - 0.5; const ny = e.clientY / innerHeight - 0.5;
+        net.style.transform = `translate(${nx * -30}px, ${ny * -20}px)`;
+        tilt.style.transform = `rotateY(${nx * 14}deg) rotateX(${ny * -10}deg)`;
+      }
+    }, { passive: true });
     document.addEventListener('pointerleave', () => cursor.classList.remove('on'));
     $$('a, button').forEach((el) => {
       el.addEventListener('pointerenter', () => cursor.classList.add('big'));
       el.addEventListener('pointerleave', () => cursor.classList.remove('big'));
     });
-  }
-
-  /* ---------- Botões magnéticos ---------- */
-  if (finePointer && !reduce) {
     $$('.magnetic').forEach((b) => {
       b.addEventListener('pointermove', (e) => {
         const r = b.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.25;
-        const y = (e.clientY - r.top - r.height / 2) * 0.35;
-        b.style.transform = `translate(${x}px, ${y}px)`;
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
       });
       b.addEventListener('pointerleave', () => { b.style.transform = ''; });
     });
@@ -163,13 +216,9 @@
   /* ---------- Ciclo de animação ---------- */
   const top = $('.top');
   const bar = $('.progress span');
-  const tl = $('.tl');
-  const rail = $('.rail span');
   const photo = $('.hero-photo');
   const cards = $$('.pcard');
-  const offLine = $('.off-line');
-  let lastY = scrollY;
-  let velocity = 0;
+  let lastY = scrollY; let velocity = 0;
 
   function frame() {
     if (smoothing) {
@@ -177,27 +226,20 @@
       if (Math.abs(target - current) < 0.5) { current = target; smoothing = false; }
       window.scrollTo(0, current);
     }
+    const y = scrollY; const dy = y - lastY;
+    velocity += (dy - velocity) * 0.2; lastY = y;
 
-    const y = scrollY;
-    const dy = y - lastY;
-    velocity += (dy - velocity) * 0.2;
-    lastY = y;
-
-    // Barra de cima esconde-se a descer e volta a subir
     if (Math.abs(dy) > 2) top.classList.toggle('hide', dy > 0 && y > innerHeight * 0.6);
     bar.style.transform = `scaleX(${maxScroll() > 0 ? y / maxScroll() : 0})`;
 
     if (!reduce) {
-      // Faixa: anda sempre e acelera com a velocidade do scroll
       mx -= 0.6 + Math.min(Math.abs(velocity) * 0.25, 18);
       const half = track.scrollWidth / 2;
       if (-mx >= half) mx += half;
       track.style.transform = `translate3d(${mx}px,0,0)`;
 
-      // Foto da abertura sobe mais devagar do que a página
       if (y < innerHeight * 1.2) photo.style.translate = `0 ${y * 0.18}px`;
 
-      // Cartões de projeto: o de baixo encolhe quando o seguinte o tapa
       for (let i = 0; i < cards.length - 1; i++) {
         const next = cards[i + 1].getBoundingClientRect();
         const r = cards[i].getBoundingClientRect();
@@ -205,19 +247,19 @@
         cards[i].style.transform = `scale(${1 - p * 0.06})`;
         cards[i].style.filter = `brightness(${1 - p * 0.35})`;
       }
-    }
 
-    // Frase da F1 desliza na horizontal
-    if (!reduce) {
-      const o = offLine.getBoundingClientRect();
-      const k = (o.top + o.height / 2 - innerHeight / 2) / innerHeight;
-      offLine.style.transform = `translate3d(${k * 12}vw,0,0)`;
+      // Percurso: a pista anda para a esquerda e o carro vai passando por cada etapa
+      if (travel > 0) {
+        const pr = path.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -pr.top / travel));
+        htrack.style.transform = `translate3d(${-p * travel}px,0,0)`;
+        const carX = car.getBoundingClientRect().right;
+        let passed = 0;
+        steps.forEach((s) => { const on = s.getBoundingClientRect().left < carX; s.classList.toggle('passed', on); if (on) passed++; });
+        lapN.textContent = String(Math.max(1, passed));
+        car.style.setProperty('--speed', Math.min(1, Math.abs(velocity) / 12).toFixed(2));
+      }
     }
-
-    // Linha do percurso enche com o scroll
-    const t = tl.getBoundingClientRect();
-    const fill = Math.min(1, Math.max(0, (innerHeight * 0.6 - t.top) / t.height));
-    rail.style.transform = `scaleY(${fill})`;
 
     if (cursor) {
       cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;

@@ -22,10 +22,6 @@
 <body>
   <a class="skip" href="#conteudo" data-i18n="skip">Saltar para o conteúdo</a>
   <div class="progress" aria-hidden="true"><span></span></div>
-  <div class="intro" aria-hidden="true">
-    <p class="intro-name"><span>Fábio</span> <em>Oliveira</em></p>
-    <p class="intro-count"><span>0</span>%</p>
-  </div>
 
   <header class="top">
     <a class="brand" href="#inicio" aria-label="Início">
@@ -35,6 +31,7 @@
       <a href="#sobre" data-i18n="nav.about">Sobre</a>
       <a href="#percurso" data-i18n="nav.path">Percurso</a>
       <a href="#stack" data-i18n="nav.stack">O que uso</a>
+      <a href="#competencias" data-i18n="nav.skills">Competências</a>
       <a href="#projetos" data-i18n="nav.projects">Projetos</a>
       <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     </nav>
@@ -47,9 +44,9 @@
   <main id="conteudo">
 
     <!-- Abertura -->
-    <section class="hero" id="inicio">
+    <section class="hero" id="inicio" data-theme="cream">
       <svg class="hero-net" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g class="net-lines">
+        <g class="net-lines" data-depth="0.6">
           <path id="rt1" d="M720 470 C 560 380, 420 420, 300 300 S 120 160, -40 210"/>
           <path id="rt2" d="M720 470 C 880 360, 1020 420, 1120 300 S 1320 150, 1480 190"/>
           <path id="rt3" d="M720 470 C 640 600, 470 640, 360 760 S 160 880, -40 860"/>
@@ -57,25 +54,30 @@
           <path d="M300 300 C 360 470, 330 600, 360 760"/>
           <path d="M1120 300 C 1060 470, 1120 600, 1110 740"/>
           <path d="M-40 520 C 200 500, 380 560, 720 470 S 1220 520, 1480 500"/>
+          <circle class="stop" cx="300" cy="300" r="5"/><circle class="stop" cx="1120" cy="300" r="5"/>
+          <circle class="stop" cx="360" cy="760" r="5"/><circle class="stop" cx="1110" cy="740" r="5"/>
+          <circle class="truck" r="6"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#rt1"/></animateMotion></circle>
+          <circle class="truck t2" r="6"><animateMotion dur="11s" begin="1.5s" repeatCount="indefinite"><mpath href="#rt2"/></animateMotion></circle>
+          <circle class="truck t3" r="6"><animateMotion dur="10s" begin="3s" repeatCount="indefinite"><mpath href="#rt4"/></animateMotion></circle>
         </g>
-        <g class="net-stops">
-          <circle cx="300" cy="300" r="5"/><circle cx="1120" cy="300" r="5"/>
-          <circle cx="360" cy="760" r="5"/><circle cx="1110" cy="740" r="5"/>
-          <circle cx="120" cy="180" r="4"/><circle cx="1320" cy="160" r="4"/>
-        </g>
-        <circle class="truck" r="6"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#rt1"/></animateMotion></circle>
-        <circle class="truck t2" r="6"><animateMotion dur="11s" begin="1.5s" repeatCount="indefinite"><mpath href="#rt2"/></animateMotion></circle>
-        <circle class="truck t3" r="6"><animateMotion dur="10s" begin="3s" repeatCount="indefinite"><mpath href="#rt4"/></animateMotion></circle>
       </svg>
 
       <div class="hero-grid">
         <p class="hero-role mono-label"><span data-i18n="hero.role">Software Engineer</span><br><span data-i18n="hero.role2">Backend e full-stack</span></p>
         <h1 class="hero-name" aria-label="Fábio Oliveira">
-          <span class="line"><span class="word">Fábio</span></span>
-          <span class="line"><span class="word serif">Oliveira</span></span>
+          <span class="line"><span class="word letters" aria-hidden="true">Fábio</span></span>
+          <span class="line"><span class="word serif" aria-hidden="true">Oliveira</span></span>
         </h1>
         <figure class="hero-photo">
-          <img src="assets/img/foto.jpg" alt="Fotografia do Fábio Oliveira" width="640" height="800" data-i18n-alt="about.photo" fetchpriority="high">
+          <div class="tilt">
+            <img src="assets/img/foto.jpg" alt="Fotografia do Fábio Oliveira" width="640" height="800" data-i18n-alt="about.photo" fetchpriority="high">
+          </div>
+          <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="circ" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
+            <circle cx="100" cy="100" r="98"/>
+            <text><textPath href="#circ" data-i18n="hero.badge">Disponível · Porto · Braga · Remoto · Disponível · </textPath></text>
+            <path class="badge-arrow" d="M100 78 v44 M82 104 l18 18 l18 -18"/>
+          </svg>
         </figure>
         <div class="hero-foot">
           <p class="hero-lead" data-i18n="hero.lead">Preparado para resolver problemas que se veem no dia a dia.</p>
@@ -89,14 +91,16 @@
     </section>
 
     <!-- Faixa de tecnologias -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>C# / .NET</span><b>●</b><span class="it">Node.js</span><b>●</b><span>TypeScript</span><b>●</b><span class="it">Python</span><b>●</b><span>React</span><b>●</b><span class="it">PostgreSQL</span><b>●</b><span>SQL Server</span><b>●</b><span class="it">Docker</span><b>●</b><span>GitHub Actions</span><b>●</b><span class="it">GitLab</span><b>●</b><span>Java</span><b>●</b>
+    <div class="marquee-clip">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>C# / .NET</span><b>✦</b><span class="it">Node.js</span><b>✦</b><span>TypeScript</span><b>✦</b><span class="it">Python</span><b>✦</b><span>React</span><b>✦</b><span class="it">PostgreSQL</span><b>✦</b><span>SQL Server</span><b>✦</b><span class="it">Docker</span><b>✦</b><span>GitHub Actions</span><b>✦</b><span class="it">GitLab</span><b>✦</b><span>Java</span><b>✦</b>
+        </div>
       </div>
     </div>
 
     <!-- Sobre -->
-    <section class="about dark" id="sobre">
+    <section class="about" id="sobre" data-theme="ink">
       <div class="wrap">
         <p class="mono-label" data-i18n="about.kicker">Sobre mim</p>
         <h2 class="big" data-split data-i18n="about.title">Gosto de perceber o problema antes de escrever código.</h2>
@@ -111,118 +115,171 @@
       </div>
     </section>
 
-    <!-- Percurso -->
-    <section class="path" id="percurso">
-      <div class="wrap">
-        <p class="mono-label" data-i18n="path.kicker">Percurso</p>
-        <h2 class="big" data-split data-i18n="path.title">Cinco anos entre a escola e as empresas.</h2>
-        <p class="legend"><span class="k work" data-i18n="path.legend1">Estágio</span><span class="k edu" data-i18n="path.legend2">Formação</span></p>
+    <!-- Percurso: pista horizontal no PC, lista no telemóvel -->
+    <section class="path" id="percurso" data-theme="cream">
+      <div class="path-pin">
+        <div class="path-head wrap">
+          <div>
+            <p class="mono-label" data-i18n="path.kicker">Percurso</p>
+            <h2 class="big" data-split data-i18n="path.title">Cinco anos entre a escola e as empresas.</h2>
+          </div>
+          <div class="path-meta">
+            <p class="legend"><span class="k work" data-i18n="path.legend1">Estágio</span><span class="k edu" data-i18n="path.legend2">Formação</span></p>
+            <p class="lap mono-label"><span data-i18n="path.lap">Volta</span> <b class="lap-n">1</b>/6</p>
+          </div>
+        </div>
 
-        <div class="tl">
-        <span class="rail" aria-hidden="true"><span></span></span>
-        <ol class="timeline">
-
-          <li class="step work reveal">
-            <p class="when">2026</p>
-            <div class="card">
-              <p class="where"><span data-i18n="path.guibox.role">Estágio, Software Engineer</span> <em>Guimarães</em></p>
+        <div class="track-wrap">
+          <div class="car" aria-hidden="true">
+            <svg viewBox="0 0 64 28"><path d="M4 14h8l6-6h22l8 6h12v4H50a5 5 0 0 1-10 0H22a5 5 0 0 1-10 0H4z"/></svg>
+          </div>
+          <ol class="htrack">
+            <li class="step work">
+              <p class="when">2026</p>
+              <p class="where"><span data-i18n="path.guibox.role">Estágio, Software Engineer</span><em>Guimarães</em></p>
               <h3>Guibox</h3>
-              <p data-i18n="path.guibox.p">Um planeador de rotas de entrega e uma aplicação de picking por código de barras, ligados ao ERP PHC.</p>
-              <p class="learn"><b data-i18n="lbl.learn">Aprendi</b> <span data-i18n="path.guibox.l">a transformar um problema de logística num modelo de otimização e a levantar requisitos ao lado de quem trabalha no armazém.</span></p>
+              <p data-i18n="path.guibox.p">Planeador de rotas de entrega e aplicação de picking por código de barras, ligados ao ERP PHC.</p>
+              <p class="learn"><b data-i18n="lbl.learn">Aprendi</b> <span data-i18n="path.guibox.l">otimização aplicada a um problema real e a levantar requisitos com quem usa o sistema.</span></p>
               <ul class="chips"><li>Python</li><li>FastAPI</li><li>OR-Tools</li><li>Node.js</li><li>React</li><li>SQL Server</li></ul>
-            </div>
-          </li>
-
-          <li class="step edu reveal">
-            <p class="when">2024–26</p>
-            <div class="card">
-              <p class="where"><span data-i18n="path.edu">Formação</span> <em>ESTG, Politécnico do Porto</em></p>
+            </li>
+            <li class="step edu">
+              <p class="when">2024–26</p>
+              <p class="where"><span data-i18n="path.edu">Formação</span><em>ESTG, Politécnico do Porto</em></p>
               <h3 data-i18n="path.lic.t">Licenciatura em Engenharia Informática</h3>
               <p class="learn"><b data-i18n="lbl.learn2">Aprendi</b></p>
               <ul class="learn-list">
-                <li data-i18n="path.lic.l1">Grafos e caminhos mais curtos, num jogo de labirinto em Java.</li>
-                <li data-i18n="path.lic.l2">Sistemas distribuídos, num simulador de trânsito em que cada cruzamento é um processo e comunicam por TCP.</li>
-                <li data-i18n="path.lic.l3">Otimização, com o problema do caixeiro-viajante e melhorias 2-opt e 3-opt.</li>
-                <li data-i18n="path.lic.l4">Qualidade, com mais de cem testes JUnit, análise com PMD e cobertura com JaCoCo.</li>
-                <li data-i18n="path.lic.l5">Trabalho em equipa no MetaFit, com Scrum, revisão de cada merge request e pipeline no GitLab CI.</li>
+                <li data-i18n="path.lic.l1">A programar em Java e C#, com algoritmos e estruturas de dados como grafos e Dijkstra.</li>
+                <li data-i18n="path.lic.l2">Sistemas distribuídos, otimização e qualidade de software com testes.</li>
+                <li data-i18n="path.lic.l3">A trabalhar em equipa com Scrum, GitLab e integração contínua.</li>
               </ul>
-              <ul class="chips"><li>Java</li><li>C# / .NET</li><li>JUnit</li><li>Scrum</li><li>GitLab CI</li><li>Docker</li></ul>
-            </div>
-          </li>
-
-          <li class="step work reveal">
-            <p class="when">2024</p>
-            <div class="card">
-              <p class="where"><span data-i18n="path.sigma.role">Estágio, Software Engineer</span> <em>Vila Nova de Gaia</em></p>
+              <ul class="chips"><li>Java</li><li>C# / .NET</li><li>Scrum</li><li>GitLab CI</li><li>Docker</li></ul>
+            </li>
+            <li class="step work">
+              <p class="when">2024</p>
+              <p class="where"><span data-i18n="path.sigma.role">Estágio, Software Engineer</span><em>Vila Nova de Gaia</em></p>
               <h3>SigmaCode</h3>
-              <p data-i18n="path.sigma.p">Um módulo reutilizável de utilizadores e permissões, uma aplicação de inventário com códigos de barras e, em equipa, a API que regista faturas no ERP PHC.</p>
-              <p class="learn"><b data-i18n="lbl.learn3">Aprendi</b> <span data-i18n="path.sigma.l">a estruturar uma aplicação .NET em camadas e a integrar com um ERP por JSON e SOAP.</span></p>
+              <p data-i18n="path.sigma.p">Módulo de utilizadores e permissões, aplicação de inventário com códigos de barras e, em equipa, a API que regista faturas no ERP PHC.</p>
+              <p class="learn"><b data-i18n="lbl.learn3">Aprendi</b> <span data-i18n="path.sigma.l">arquitetura em camadas em .NET e integração com ERPs.</span></p>
               <ul class="chips"><li>C#</li><li>ASP.NET Core</li><li>Entity Framework</li><li>SQL Server</li></ul>
-            </div>
-          </li>
-
-          <li class="step edu reveal">
-            <p class="when">2022–24</p>
-            <div class="card">
-              <p class="where"><span data-i18n="path.edu2">Formação</span> <em>ESTG, Politécnico do Porto</em></p>
+            </li>
+            <li class="step edu">
+              <p class="when">2022–24</p>
+              <p class="where"><span data-i18n="path.edu2">Formação</span><em>ESTG, Politécnico do Porto</em></p>
               <h3 data-i18n="path.ctesp.t">CTeSP em Desenvolvimento Web e Móvel</h3>
               <p class="learn"><b data-i18n="lbl.learn4">Aprendi</b></p>
               <ul class="learn-list">
                 <li data-i18n="path.ctesp.l1">Arquitetura de sistemas, UML e levantamento de requisitos.</li>
-                <li data-i18n="path.ctesp.l2">Web e mobile com React, Angular, Ionic, Kotlin e SwiftUI.</li>
-                <li data-i18n="path.ctesp.l3">No projeto final, um sistema de bilhetes para concertos em Node.js, MongoDB e React, com perfis de administrador e cliente.</li>
+                <li data-i18n="path.ctesp.l2">Desenvolvimento web e mobile com React, Angular, Ionic e Kotlin.</li>
+                <li data-i18n="path.ctesp.l3">A fazer uma aplicação completa, do backend ao frontend.</li>
               </ul>
-              <ul class="chips"><li>React</li><li>Angular</li><li>Node.js</li><li>MongoDB</li><li>UML</li></ul>
-            </div>
-          </li>
-
-          <li class="step work reveal">
-            <p class="when">2022</p>
-            <div class="card">
-              <p class="where"><span data-i18n="path.web.role">Estágio, Web Developer</span> <em>Vila Nova de Famalicão</em></p>
+              <ul class="chips"><li>React</li><li>Angular</li><li>Node.js</li><li>UML</li></ul>
+            </li>
+            <li class="step work">
+              <p class="when">2022</p>
+              <p class="where"><span data-i18n="path.web.role">Estágio, Web Developer</span><em>Vila Nova de Famalicão</em></p>
               <h3>SETUP TECH</h3>
               <p data-i18n="path.setup.p">Websites para clientes em WordPress e Laravel, com layouts e funcionalidades à medida.</p>
               <ul class="chips"><li>PHP</li><li>Laravel</li><li>WordPress</li></ul>
-            </div>
-          </li>
-
-          <li class="step work reveal">
-            <p class="when">2021</p>
-            <div class="card">
-              <p class="where"><span data-i18n="path.web.role2">Estágio, Web Developer</span> <em>Vila Nova de Famalicão</em></p>
+            </li>
+            <li class="step work">
+              <p class="when">2021</p>
+              <p class="where"><span data-i18n="path.web.role2">Estágio, Web Developer</span><em>Vila Nova de Famalicão</em></p>
               <h3>ProgramArt</h3>
               <p data-i18n="path.prog.p">Websites de raiz e templates personalizados em WordPress e CodeIgniter 4.</p>
               <ul class="chips"><li>PHP</li><li>SQL</li><li>CodeIgniter</li></ul>
-            </div>
-          </li>
-        </ol>
+            </li>
+            <li class="finish" aria-hidden="true"><span data-i18n="path.start">Partida</span></li>
+          </ol>
         </div>
       </div>
     </section>
 
     <!-- O que uso -->
-    <section class="stack dark" id="stack">
+    <section class="stack" id="stack" data-theme="orange">
       <div class="wrap">
         <p class="mono-label" data-i18n="stack.kicker">O que uso</p>
         <h2 class="big" data-split data-i18n="stack.title">Ferramentas do dia a dia.</h2>
-        <div class="stack-grid">
-          <article class="reveal"><h3>Backend</h3><ul><li>C# / ASP.NET Core</li><li>Java</li><li>Entity Framework</li><li>Node.js / Express</li><li>Python / FastAPI</li><li data-i18n="stack.rest">APIs REST</li></ul></article>
-          <article class="reveal"><h3 data-i18n="stack.front.t">Frontend e mobile</h3><ul><li>React / TypeScript</li><li>PWA</li><li>Angular</li><li>Flutter</li><li>Ionic</li></ul></article>
-          <article class="reveal"><h3 data-i18n="stack.data.t">Dados</h3><ul><li>SQL Server</li><li>PostgreSQL</li><li>Row-Level Security</li><li>MongoDB</li><li data-i18n="stack.model">Modelação de dados</li></ul></article>
-          <article class="reveal"><h3 data-i18n="stack.test.t">Testes e qualidade</h3><ul><li>xUnit</li><li>Vitest</li><li>Playwright</li><li>JUnit</li><li>PMD e JaCoCo</li></ul></article>
-          <article class="reveal"><h3 data-i18n="stack.ops.t">DevOps e equipa</h3><ul><li>Git, GitHub e GitLab</li><li>GitHub Actions</li><li>GitLab CI</li><li>Docker</li><li>Scrum</li></ul></article>
-          <article class="reveal"><h3 data-i18n="stack.lang.t">Línguas</h3><ul><li data-i18n="stack.pt">Português, nativo</li><li data-i18n="stack.en">Inglês, B2</li></ul></article>
+        <div class="stack-rows">
+          <div class="srow reveal"><h3>Backend</h3><ul class="pills"><li>C# / ASP.NET Core</li><li>Java</li><li>Entity Framework</li><li>Node.js / Express</li><li>Python / FastAPI</li><li>OR-Tools</li><li>PHP / Laravel</li></ul></div>
+          <div class="srow reveal"><h3 data-i18n="stack.front.t">Frontend e mobile</h3><ul class="pills"><li>React / TypeScript</li><li>JavaScript</li><li>PWA</li><li>Angular</li><li>Flutter</li><li>Ionic</li></ul></div>
+          <div class="srow reveal"><h3 data-i18n="stack.data.t">Dados</h3><ul class="pills"><li>SQL Server</li><li>PostgreSQL</li><li>MongoDB</li><li data-i18n="stack.model">Modelação de dados</li></ul></div>
+          <div class="srow reveal"><h3 data-i18n="stack.test.t">Testes e qualidade</h3><ul class="pills"><li>xUnit</li><li>Vitest</li><li>Playwright</li><li>JUnit</li></ul></div>
+          <div class="srow reveal"><h3 data-i18n="stack.ops.t">DevOps e equipa</h3><ul class="pills"><li>Git</li><li>GitHub</li><li>GitLab</li><li>GitHub Actions</li><li>GitLab CI</li><li>Docker</li><li>Scrum</li></ul></div>
+          <div class="srow reveal"><h3 data-i18n="stack.lang.t">Línguas</h3><ul class="pills"><li data-i18n="stack.pt">Português, nativo</li><li data-i18n="stack.en">Inglês, B2</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competências -->
+    <section class="skills" id="competencias" data-theme="ink">
+      <div class="wrap">
+        <p class="mono-label" data-i18n="sk.kicker">Competências</p>
+        <div class="skills-head">
+          <h2 class="big" data-split data-i18n="sk.title">O que sei fazer.</h2>
+          <p class="sk-legend reveal"><span class="dot" aria-hidden="true"></span><span data-i18n="sk.legend">Sugestão nova, por validar</span></p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill reveal">
+            <span class="sk-n">01</span>
+            <h3 data-i18n="sk.dev.t">Desenvolvimento</h3>
+            <ul class="tags">
+              <li data-i18n="sk.backend">Backend</li>
+              <li data-i18n="sk.frontend">Frontend</li>
+              <li data-i18n="sk.web">Desenvolvimento web</li>
+              <li data-i18n="sk.rest">APIs REST</li>
+              <li data-i18n="sk.jwt">Autenticação com JWT</li>
+              <li data-i18n="sk.oop">Programação orientada a objetos</li>
+              <li class="sug" data-i18n="sk.layers">Arquitetura em camadas</li>
+              <li class="sug" data-i18n="sk.erp">Integração com ERP</li>
+            </ul>
+          </article>
+          <article class="skill reveal">
+            <span class="sk-n">02</span>
+            <h3 data-i18n="sk.alg.t">Algoritmos e sistemas</h3>
+            <ul class="tags">
+              <li data-i18n="sk.ds">Estruturas de dados</li>
+              <li data-i18n="sk.alg">Algoritmos</li>
+              <li data-i18n="sk.heur">Heurísticas</li>
+              <li class="sug" data-i18n="sk.opt">Otimização</li>
+              <li data-i18n="sk.dist">Sistemas distribuídos</li>
+              <li>Multithreading</li>
+              <li>Sockets</li>
+              <li>SQL</li>
+            </ul>
+          </article>
+          <article class="skill reveal">
+            <span class="sk-n">03</span>
+            <h3 data-i18n="sk.proc.t">Qualidade e processo</h3>
+            <ul class="tags">
+              <li data-i18n="sk.agile">Metodologias ágeis</li>
+              <li>UML</li>
+              <li class="sug" data-i18n="sk.req">Levantamento de requisitos</li>
+              <li class="sug" data-i18n="sk.tests">Testes automatizados</li>
+              <li class="sug">CI/CD</li>
+              <li class="sug" data-i18n="sk.review">Revisão de código</li>
+            </ul>
+          </article>
+          <article class="skill reveal">
+            <span class="sk-n">04</span>
+            <h3 data-i18n="sk.ppl.t">Com pessoas</h3>
+            <ul class="tags">
+              <li class="sug" data-i18n="sk.team">Trabalho em equipa</li>
+              <li class="sug" data-i18n="sk.clients">Comunicação com clientes</li>
+              <li class="sug" data-i18n="sk.problem">Resolução de problemas</li>
+              <li class="sug" data-i18n="sk.learn">Aprender tecnologias novas depressa</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Projetos -->
-    <section class="projects" id="projetos">
+    <section class="projects" id="projetos" data-theme="cream">
       <div class="wrap">
-        <p class="mono-label" data-i18n="pj.kicker">Projetos próprios</p>
-        <h2 class="big" data-split data-i18n="pj.title">Coisas que fiz porque alguém perto de mim precisava.</h2>
+        <p class="mono-label" data-i18n="pj.kicker">Projetos</p>
+        <h2 class="big" data-split data-i18n="pj.title">Projetos pessoais</h2>
+        <p class="pj-sub reveal" data-i18n="pj.sub">Coisas que fiz porque alguém perto de mim precisava.</p>
       </div>
-
       <div class="stackcards">
         <article class="pcard nola">
           <div class="pcard-text">
@@ -273,24 +330,33 @@
       </div>
 
       <div class="wrap">
-        <ul class="also">
+        <ul class="also two">
           <li class="reveal"><h3>Dá nas Vistas</h3><p data-i18n="pj.dnv.p">Um serviço para pôr pequenos negócios do Norte a aparecer no Google.</p></li>
           <li class="reveal"><h3>Tornearia Ruivanense</h3><p data-i18n="pj.torn.p">O primeiro site de uma oficina de tornearia em Famalicão, com pedidos de orçamento.</p></li>
-          <li class="reveal"><h3 data-i18n="pj.roblox.t">Jogos no Roblox</h3><p data-i18n="pj.roblox.p">Bonk &amp; Haul!, um party game a pares presos por uma corda, e Turbo Island, com carros, motas e aviões.</p></li>
         </ul>
       </div>
     </section>
 
-    <!-- Fora do trabalho -->
-    <section class="off" aria-labelledby="off-t">
-      <div class="wrap">
-        <p class="mono-label" id="off-t" data-i18n="out.kicker">Fora do código</p>
-        <p class="off-line" data-split data-i18n="out.line">Vejo Fórmula 1 e jogo ténis com amigos.</p>
+    <!-- Fora do código -->
+    <section class="off" id="fora" data-theme="ink">
+      <div class="wrap off-grid">
+        <div class="off-text">
+          <p class="mono-label" data-i18n="out.kicker">Fora do código</p>
+          <h2 class="big" data-split data-i18n="out.title">Fórmula&nbsp;1, ténis e jogos.</h2>
+          <p class="off-p reveal" data-i18n="out.p">Vejo todas as corridas de F1, jogo ténis com amigos e gosto de jogar. Alguns jogos acabei por fazê-los eu, no Roblox: o Bonk &amp; Haul!, em que duplas presas por uma corda competem pelo mesmo objetivo, e o Turbo Island, com carros, motas e aviões.</p>
+        </div>
+
+        <div class="game reveal" id="game">
+          <p class="game-top mono-label"><span data-i18n="game.title">Teste de reação</span><span class="best"><span data-i18n="game.best">Melhor</span> <b id="best">—</b></span></p>
+          <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="game-msg" id="game-msg" aria-live="polite" data-i18n="game.idle">Carrega quando as luzes se apagarem.</p>
+          <button class="btn game-btn" id="game-btn" type="button" data-i18n="game.start">Começar</button>
+        </div>
       </div>
     </section>
 
     <!-- Contacto -->
-    <section class="contact dark" id="contacto">
+    <section class="contact" id="contacto" data-theme="orange">
       <div class="wrap">
         <p class="mono-label" data-i18n="ct.kicker">Contacto</p>
         <h2 class="huge"><span class="line"><span class="word" data-i18n="ct.t1">Vamos</span></span> <span class="line"><span class="word serif" data-i18n="ct.t2">falar?</span></span></h2>
