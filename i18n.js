@@ -72,7 +72,6 @@ window.EN = {
   "stack.en": "English, B2",
   "sk.kicker": "Skills",
   "sk.title": "What I can do.",
-  "sk.legend": "New suggestion, to be validated",
   "sk.dev.t": "Development",
   "sk.backend": "Backend",
   "sk.frontend": "Frontend",
@@ -97,7 +96,6 @@ window.EN = {
   "sk.team": "Teamwork",
   "sk.clients": "Talking with clients",
   "sk.problem": "Problem solving",
-  "sk.learn": "Picking up new technologies quickly",
 
   "pj.kicker": "Projects",
   "pj.title": "Personal projects",
