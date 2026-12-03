@@ -65,6 +65,16 @@
   /* ---------- Cor de fundo muda com a secção ---------- */
   const themed = $$('[data-theme]');
   body.dataset.theme = themed[0].dataset.theme;
+  // Vídeos dos projetos: carregam e tocam só quando aparecem; com movimento reduzido fica a capa
+  const clips = $$('video.clip');
+  if (!reduce && clips.length) {
+    const clipSpy = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    }), { threshold: 0.35 });
+    clips.forEach((v) => clipSpy.observe(v));
+  }
+
   const themeSpy = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) body.dataset.theme = e.target.dataset.theme;
   }, { rootMargin: '-50% 0px -50% 0px' });
