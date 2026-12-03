@@ -28,10 +28,10 @@
       <span class="brand-1">Fábio</span><span class="brand-2">Oliveira</span>
     </a>
     <nav aria-label="Secções">
+      <span class="nav-ind" aria-hidden="true"></span>
       <a href="#sobre" data-i18n="nav.about">Sobre</a>
       <a href="#percurso" data-i18n="nav.path">Percurso</a>
-      <a href="#stack" data-i18n="nav.stack">O que uso</a>
-      <a href="#competencias" data-i18n="nav.skills">Competências</a>
+      <a href="#como-trabalho" data-i18n="nav.flow">Como trabalho</a>
       <a href="#projetos" data-i18n="nav.projects">Projetos</a>
       <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     </nav>
@@ -75,7 +75,7 @@
           <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="circ" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
             <circle cx="100" cy="100" r="98"/>
-            <text><textPath href="#circ" data-i18n="hero.badge">Disponível · Porto · Braga · Remoto · Disponível · </textPath></text>
+            <text><textPath href="#circ" textLength="486" lengthAdjust="spacing" data-i18n="hero.badge">Disponível · Porto · Braga · Remoto · </textPath></text>
             <path class="badge-arrow" d="M100 78 v44 M82 104 l18 18 l18 -18"/>
           </svg>
         </figure>
@@ -115,24 +115,20 @@
       </div>
     </section>
 
-    <!-- Percurso: pista horizontal no PC, lista no telemóvel -->
+    <!-- Percurso: linha do tempo horizontal no PC, lista no telemóvel -->
     <section class="path" id="percurso" data-theme="cream">
       <div class="path-pin">
         <div class="path-head wrap">
           <div>
             <p class="mono-label" data-i18n="path.kicker">Percurso</p>
-            <h2 class="big" data-split data-i18n="path.title">Cinco anos entre a escola e as empresas.</h2>
+            <h2 class="big" data-split data-i18n="path.title">Formação e experiência.</h2>
           </div>
           <div class="path-meta">
             <p class="legend"><span class="k work" data-i18n="path.legend1">Estágio</span><span class="k edu" data-i18n="path.legend2">Formação</span></p>
-            <p class="lap mono-label"><span data-i18n="path.lap">Volta</span> <b class="lap-n">1</b>/6</p>
           </div>
         </div>
 
         <div class="track-wrap">
-          <div class="car" aria-hidden="true">
-            <svg viewBox="0 0 64 28"><path d="M4 14h8l6-6h22l8 6h12v4H50a5 5 0 0 1-10 0H22a5 5 0 0 1-10 0H4z"/></svg>
-          </div>
           <ol class="htrack">
             <li class="step work">
               <p class="when">2026</p>
@@ -188,85 +184,79 @@
               <p data-i18n="path.prog.p">Websites de raiz e templates personalizados em WordPress e CodeIgniter 4.</p>
               <ul class="chips"><li>PHP</li><li>SQL</li><li>CodeIgniter</li></ul>
             </li>
-            <li class="finish" aria-hidden="true"><span data-i18n="path.start">Partida</span></li>
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- O que uso -->
-    <section class="stack" id="stack" data-theme="orange">
+    <!-- Como trabalho: fluxograma desenhado por cima das etapas (as setas são calculadas no main.js) -->
+    <section class="flowsec" id="como-trabalho" data-theme="ink">
       <div class="wrap">
-        <p class="mono-label" data-i18n="stack.kicker">O que uso</p>
-        <h2 class="big" data-split data-i18n="stack.title">Ferramentas do dia a dia.</h2>
-        <div class="stack-rows">
-          <div class="srow reveal"><h3>Backend</h3><ul class="pills"><li>C# / ASP.NET Core</li><li>Java</li><li>Entity Framework</li><li>Node.js / Express</li><li>Python / FastAPI</li><li>OR-Tools</li><li>PHP / Laravel</li></ul></div>
-          <div class="srow reveal"><h3 data-i18n="stack.front.t">Frontend e mobile</h3><ul class="pills"><li>React / TypeScript</li><li>JavaScript</li><li>PWA</li><li>Angular</li><li>Flutter</li><li>Ionic</li></ul></div>
-          <div class="srow reveal"><h3 data-i18n="stack.data.t">Dados</h3><ul class="pills"><li>SQL Server</li><li>PostgreSQL</li><li>MongoDB</li><li data-i18n="stack.model">Modelação de dados</li></ul></div>
-          <div class="srow reveal"><h3 data-i18n="stack.test.t">Testes e qualidade</h3><ul class="pills"><li>xUnit</li><li>Vitest</li><li>Playwright</li><li>JUnit</li></ul></div>
-          <div class="srow reveal"><h3 data-i18n="stack.ops.t">DevOps e equipa</h3><ul class="pills"><li>Git</li><li>GitHub</li><li>GitLab</li><li>GitHub Actions</li><li>GitLab CI</li><li>Docker</li><li>Scrum</li></ul></div>
-          <div class="srow reveal"><h3 data-i18n="stack.lang.t">Línguas</h3><ul class="pills"><li data-i18n="stack.pt">Português, nativo</li><li data-i18n="stack.en">Inglês, B2</li></ul></div>
-        </div>
-      </div>
-    </section>
+        <p class="mono-label" data-i18n="flow.kicker">Como trabalho</p>
+        <h2 class="big" data-split data-i18n="flow.title">Do problema a software em uso.</h2>
+        <p class="flow-sub reveal" data-i18n="flow.sub">As etapas por onde passo e o que uso em cada uma.</p>
 
-    <!-- Competências -->
-    <section class="skills" id="competencias" data-theme="ink">
-      <div class="wrap">
-        <p class="mono-label" data-i18n="sk.kicker">Competências</p>
-        <div class="skills-head">
-          <h2 class="big" data-split data-i18n="sk.title">O que sei fazer.</h2>
+        <div class="flow" id="flow">
+          <svg class="flow-lines" aria-hidden="true">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+              <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+            </defs>
+            <g class="wires"></g>
+            <circle class="packet" r="6"/>
+          </svg>
+          <span class="flow-label" data-for="no" data-i18n="flow.no">não</span>
+          <span class="flow-label" data-for="yes" data-i18n="flow.yes">sim</span>
+          <span class="flow-label" data-for="loop" data-i18n="flow.loop">feedback de quem usa</span>
+
+          <ol class="flow-nodes">
+            <li class="node reveal" data-node="a">
+              <span class="node-n">01</span>
+              <h3 data-i18n="flow.a.t">Perceber o problema</h3>
+              <p data-i18n="flow.a.p">Falo com quem vai usar e escrevo o que o sistema tem de fazer.</p>
+              <ul class="tags"><li data-i18n="flow.req">Levantamento de requisitos</li><li>UML</li><li data-i18n="flow.clients">Comunicação com clientes</li></ul>
+            </li>
+            <li class="node reveal" data-node="b">
+              <span class="node-n">02</span>
+              <h3 data-i18n="flow.b.t">Desenhar a solução</h3>
+              <p data-i18n="flow.b.p">Os dados, as camadas e a forma como as partes falam entre si.</p>
+              <ul class="tags"><li data-i18n="flow.model">Modelação de dados</li><li data-i18n="flow.layers">Arquitetura em camadas</li><li data-i18n="flow.rest">APIs REST</li><li data-i18n="flow.ds">Estruturas de dados</li><li data-i18n="flow.alg">Algoritmos</li><li data-i18n="flow.opt">Heurísticas e otimização</li></ul>
+            </li>
+            <li class="node node-build reveal" data-node="c">
+              <span class="node-n">03</span>
+              <h3 data-i18n="flow.c.t">Construir</h3>
+              <p class="tag-h">Backend</p>
+              <ul class="tags"><li>C# / ASP.NET Core</li><li>Entity Framework</li><li>Java</li><li>Node.js / Express</li><li>Python / FastAPI</li><li>OR-Tools</li><li>PHP / Laravel</li></ul>
+              <p class="tag-h" data-i18n="flow.front">Frontend e mobile</p>
+              <ul class="tags"><li>React / TypeScript</li><li>JavaScript</li><li>Angular</li><li>Flutter</li><li>Ionic</li><li>PWA</li></ul>
+              <p class="tag-h" data-i18n="flow.data">Dados</p>
+              <ul class="tags"><li>SQL Server</li><li>PostgreSQL</li><li>MongoDB</li><li>SQL</li></ul>
+              <p class="tag-h" data-i18n="flow.also">E ainda</p>
+              <ul class="tags"><li data-i18n="flow.oop">Programação orientada a objetos</li><li data-i18n="flow.jwt">Autenticação com JWT</li><li data-i18n="flow.erp">Integração com ERP</li><li data-i18n="flow.dist">Sistemas distribuídos</li><li>Multithreading</li><li>Sockets</li></ul>
+            </li>
+            <li class="node reveal" data-node="d">
+              <span class="node-n">04</span>
+              <h3 data-i18n="flow.d.t">Testar</h3>
+              <p data-i18n="flow.d.p">Testes automáticos para as regras e revisão de código antes de juntar.</p>
+              <ul class="tags"><li data-i18n="flow.tests">Testes automatizados</li><li>xUnit</li><li>JUnit</li><li>Vitest</li><li>Playwright</li><li data-i18n="flow.review">Revisão de código</li></ul>
+            </li>
+            <li class="decision reveal" data-node="e">
+              <div class="diamond"><span data-i18n="flow.e">Passa nos testes?</span></div>
+            </li>
+            <li class="node reveal" data-node="f">
+              <span class="node-n">05</span>
+              <h3 data-i18n="flow.f.t">Entregar</h3>
+              <p data-i18n="flow.f.p">Integração contínua até chegar a quem usa.</p>
+              <ul class="tags"><li>Git</li><li>GitHub</li><li>GitLab</li><li>GitHub Actions</li><li>GitLab CI</li><li>Docker</li><li>CI/CD</li></ul>
+            </li>
+          </ol>
         </div>
-        <div class="skills-grid">
-          <article class="skill reveal">
-            <span class="sk-n">01</span>
-            <h3 data-i18n="sk.dev.t">Desenvolvimento</h3>
-            <ul class="tags">
-              <li data-i18n="sk.backend">Backend</li>
-              <li data-i18n="sk.frontend">Frontend</li>
-              <li data-i18n="sk.web">Desenvolvimento web</li>
-              <li data-i18n="sk.rest">APIs REST</li>
-              <li data-i18n="sk.jwt">Autenticação com JWT</li>
-              <li data-i18n="sk.oop">Programação orientada a objetos</li>
-              <li data-i18n="sk.layers">Arquitetura em camadas</li>
-              <li data-i18n="sk.erp">Integração com ERP</li>
-            </ul>
-          </article>
-          <article class="skill reveal">
-            <span class="sk-n">02</span>
-            <h3 data-i18n="sk.alg.t">Algoritmos e sistemas</h3>
-            <ul class="tags">
-              <li data-i18n="sk.ds">Estruturas de dados</li>
-              <li data-i18n="sk.alg">Algoritmos</li>
-              <li data-i18n="sk.heur">Heurísticas</li>
-              <li data-i18n="sk.opt">Otimização</li>
-              <li data-i18n="sk.dist">Sistemas distribuídos</li>
-              <li>Multithreading</li>
-              <li>Sockets</li>
-              <li>SQL</li>
-            </ul>
-          </article>
-          <article class="skill reveal">
-            <span class="sk-n">03</span>
-            <h3 data-i18n="sk.proc.t">Qualidade e processo</h3>
-            <ul class="tags">
-              <li data-i18n="sk.agile">Metodologias ágeis</li>
-              <li>UML</li>
-              <li data-i18n="sk.req">Levantamento de requisitos</li>
-              <li data-i18n="sk.tests">Testes automatizados</li>
-              <li>CI/CD</li>
-              <li data-i18n="sk.review">Revisão de código</li>
-            </ul>
-          </article>
-          <article class="skill reveal">
-            <span class="sk-n">04</span>
-            <h3 data-i18n="sk.ppl.t">Com pessoas</h3>
-            <ul class="tags">
-              <li data-i18n="sk.team">Trabalho em equipa</li>
-              <li data-i18n="sk.clients">Comunicação com clientes</li>
-              <li data-i18n="sk.problem">Resolução de problemas</li>
-            </ul>
-          </article>
+
+        <div class="lane reveal">
+          <p class="mono-label" data-i18n="flow.lane">Em todas as etapas</p>
+          <ul class="tags"><li data-i18n="flow.agile">Metodologias ágeis</li><li>Scrum</li><li data-i18n="flow.team">Trabalho em equipa</li><li data-i18n="flow.problem">Resolução de problemas</li></ul>
+          <p class="mono-label" data-i18n="flow.langs">Línguas</p>
+          <ul class="tags"><li data-i18n="flow.pt">Português, nativo</li><li data-i18n="flow.en">Inglês, B2</li></ul>
         </div>
       </div>
     </section>
@@ -354,7 +344,7 @@
     </section>
 
     <!-- Contacto -->
-    <section class="contact" id="contacto" data-theme="orange">
+    <section class="contact" id="contacto" data-theme="cream">
       <div class="wrap">
         <p class="mono-label" data-i18n="ct.kicker">Contacto</p>
         <h2 class="huge"><span class="line"><span class="word" data-i18n="ct.t1">Vamos</span></span> <span class="line"><span class="word serif" data-i18n="ct.t2">falar?</span></span></h2>
