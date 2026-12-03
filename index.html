@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fábio Oliveira, Software Engineer</title>
+  <meta name="description" content="Fábio Oliveira, Software Engineer em backend e full-stack. Software de logística e armazém, e produtos próprios como a Nola e a Duora.">
+  <meta name="author" content="Fábio Daniel Araújo Oliveira">
+  <meta property="og:title" content="Fábio Oliveira, Software Engineer">
+  <meta property="og:description" content="Backend e full-stack em C#/.NET, Node.js, Python e React.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fabiooliveira102004.github.io/">
+  <meta property="og:image" content="https://fabiooliveira102004.github.io/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Saltar para o conteúdo</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="mono" href="#inicio" aria-label="Início">FO</a>
+      <nav aria-label="Secções">
+        <a href="#sobre" data-i18n="nav.about">Sobre mim</a>
+        <a href="#percurso" data-i18n="nav.path">Percurso</a>
+        <a href="#guibox" data-i18n="nav.work">Trabalho</a>
+        <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+        <a href="#fora" data-i18n="nav.out">Fora do trabalho</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <button class="lang" id="lang" type="button" aria-label="Change language to English">EN</button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- Abertura -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Software Engineer · backend e full-stack</p>
+          <h1>Fábio Oliveira</h1>
+          <p class="lead" data-i18n="hero.lead">Faço software para problemas que se veem no dia a dia: camiões para carregar, armazéns para expedir, casamentos para organizar e treinos para fazer a dois.</p>
+          <div class="cta">
+            <a class="btn" href="#projetos" data-i18n="hero.cta1">Ver o que fiz</a>
+            <a class="btn ghost" id="cv-link" href="assets/cv/CV_FabioOliveira_PT.pdf" download data-i18n="hero.cta2">Descarregar CV</a>
+          </div>
+          <p class="avail"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.avail">Disponível para trabalhar em Porto, Braga ou remoto</span></p>
+        </div>
+
+        <figure class="routes" aria-labelledby="routes-cap">
+          <svg viewBox="0 0 420 320" role="img" aria-labelledby="routes-title">
+            <title id="routes-title" data-i18n="hero.svgTitle">Três camiões saem do armazém e passam pelas entregas do dia</title>
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".07"/></pattern>
+            </defs>
+            <rect width="420" height="320" fill="url(#grid)"/>
+            <path class="r r1" d="M210 160 L120 70 L60 110 L70 200 L150 210 Z"/>
+            <path class="r r2" d="M210 160 L250 60 L340 50 L370 120 L300 150 Z"/>
+            <path class="r r3" d="M210 160 L280 230 L360 260 L250 290 L170 270 Z"/>
+            <g class="stops">
+              <circle cx="120" cy="70" r="6"/><circle cx="60" cy="110" r="6"/><circle cx="70" cy="200" r="6"/><circle cx="150" cy="210" r="6"/>
+              <circle cx="250" cy="60" r="6"/><circle cx="340" cy="50" r="6"/><circle cx="370" cy="120" r="6"/><circle cx="300" cy="150" r="6"/>
+              <circle cx="280" cy="230" r="6"/><circle cx="360" cy="260" r="6"/><circle cx="250" cy="290" r="6"/><circle cx="170" cy="270" r="6"/>
+            </g>
+            <rect class="depot" x="198" y="148" width="24" height="24" rx="4"/>
+            <g class="tags">
+              <text x="40" y="236">C1 · 22/24</text>
+              <text x="318" y="34">C2 · 19/24</text>
+              <text x="300" y="304">C3 · 24/24</text>
+            </g>
+          </svg>
+          <figcaption id="routes-cap" data-i18n="hero.svgCap">Um dia de entregas como o planeador de rotas o vê: cada camião, as suas paragens e as paletes que leva.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Sobre mim -->
+    <section class="band" id="sobre">
+      <div class="wrap two">
+        <div>
+          <p class="kicker" data-i18n="about.kicker">Sobre mim</p>
+          <h2 data-i18n="about.title">Gosto de perceber o problema antes de escrever código</h2>
+          <figure class="photo"><img src="assets/img/foto.jpg" alt="Fotografia do Fábio Oliveira" width="640" height="800" data-i18n-alt="about.photo"></figure>
+        </div>
+        <div class="prose">
+          <p data-i18n="about.p1">Sou de Vila Nova de Famalicão e licenciei-me em Engenharia Informática na ESTG do Politécnico do Porto, depois de um CTeSP em Desenvolvimento Web e Móvel na mesma escola.</p>
+          <p data-i18n="about.p2">Comecei por fazer websites para clientes e fui descendo para o que está por trás: APIs, bases de dados e a ligação a ERPs. No estágio da Guibox passei seis meses ao lado de quem planeia as entregas e de quem faz a expedição no armazém, e foi aí que percebi o que mais gosto de fazer. Ouvir quem usa o sistema, perceber onde se perde tempo e entregar uma ferramenta que passa a ser usada todos os dias.</p>
+          <p data-i18n="about.p3">Fora do horário continuo a construir. A Nola surgiu para planear o casamento de amigos e o meu, a Duora para treinar a dois e o Tandio para restaurantes onde os pedidos passam todos pelo empregado.</p>
+        </div>
+      </div>
+
+      <div class="wrap principles">
+        <article>
+          <span class="num">01</span>
+          <h3 data-i18n="pr.1t">Começo pelas pessoas</h3>
+          <p data-i18n="pr.1p">Levanto os requisitos com quem vai usar o sistema, no sítio onde o vai usar. Um operador com luvas num terminal móvel precisa de outra coisa do que um gestor num escritório.</p>
+        </article>
+        <article>
+          <span class="num">02</span>
+          <h3 data-i18n="pr.2t">Dados certos ou nada</h3>
+          <p data-i18n="pr.2p">Quando o destino é um ERP, um erro custa caro. Valido no ecrã e outra vez na API, e escrevo testes para cada regra. Na Guibox foram 1 620 testes automáticos.</p>
+        </article>
+        <article>
+          <span class="num">03</span>
+          <h3 data-i18n="pr.3t">Até estar em uso</h3>
+          <p data-i18n="pr.3p">Um projeto só acaba quando alguém o usa a sério. Acompanho a entrada em produção, oiço o que corre mal e corrijo depressa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Percurso -->
+    <section id="percurso">
+      <div class="wrap">
+        <p class="kicker" data-i18n="path.kicker">Percurso</p>
+        <h2 data-i18n="path.title">De websites para clientes a software de armazém</h2>
+        <div class="path-grid">
+        <ol class="timeline">
+          <li class="work">
+            <span class="when">2026</span>
+            <div>
+              <h3>Guibox <span data-i18n="path.guibox.role">Software Engineer, estágio</span></h3>
+              <p class="meta" data-i18n="path.guibox.meta">Guimarães · março a agosto</p>
+              <p data-i18n="path.guibox.p">Planeador de rotas de entrega e aplicação de picking para o armazém, as duas ligadas ao ERP PHC.</p>
+            </div>
+          </li>
+          <li class="edu">
+            <span class="when">2026</span>
+            <div>
+              <h3 data-i18n="path.lic.t">Licenciatura em Engenharia Informática</h3>
+              <p class="meta">ESTG, Politécnico do Porto</p>
+            </div>
+          </li>
+          <li class="work">
+            <span class="when">2024</span>
+            <div>
+              <h3>SigmaCode <span data-i18n="path.sigma.role">Software Engineer, estágio</span></h3>
+              <p class="meta" data-i18n="path.sigma.meta">Vila Nova de Gaia · fevereiro a julho</p>
+              <p data-i18n="path.sigma.p">Módulo reutilizável de utilizadores e permissões em ASP.NET Core, uma aplicação de inventário com códigos de barras e, em equipa, a API que regista faturas no ERP PHC.</p>
+            </div>
+          </li>
+          <li class="edu">
+            <span class="when">2024</span>
+            <div>
+              <h3 data-i18n="path.ctesp.t">CTeSP em Desenvolvimento Web e Móvel</h3>
+              <p class="meta">ESTG, Politécnico do Porto</p>
+            </div>
+          </li>
+          <li class="work">
+            <span class="when">2022</span>
+            <div>
+              <h3>SetupTech <span data-i18n="path.web.role">Web Developer, estágio</span></h3>
+              <p class="meta">Vila Nova de Famalicão</p>
+              <p data-i18n="path.setup.p">Websites para clientes em WordPress e Laravel.</p>
+            </div>
+          </li>
+          <li class="work">
+            <span class="when">2021</span>
+            <div>
+              <h3>ProgramArt <span data-i18n="path.web.role2">Web Developer, estágio</span></h3>
+              <p class="meta">Vila Nova de Famalicão</p>
+              <p data-i18n="path.prog.p">Websites de raiz e templates em WordPress e CodeIgniter 4.</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="stack" aria-labelledby="stack-t">
+          <h3 id="stack-t" data-i18n="stack.t">O que uso</h3>
+          <dl>
+            <dt>Backend</dt>
+            <dd><b>C#/.NET</b> (ASP.NET Core, Entity Framework), <b>Node.js/TypeScript</b> (Express), <b>Python</b> (FastAPI, OR-Tools), <span data-i18n="stack.rest">APIs REST</span></dd>
+            <dt>Frontend</dt>
+            <dd data-i18n="stack.front">React com TypeScript, PWA e interfaces para terminais móveis</dd>
+            <dt data-i18n="stack.data.t">Dados</dt>
+            <dd data-i18n="stack.data">SQL Server e PostgreSQL, com modelação de dados, vistas e Row-Level Security</dd>
+            <dt data-i18n="stack.test.t">Testes</dt>
+            <dd data-i18n="stack.test">xUnit, Vitest e Playwright, CI/CD no GitHub Actions, Docker e Git</dd>
+            <dt data-i18n="stack.lang.t">Línguas</dt>
+            <dd data-i18n="stack.lang">Português nativo, inglês B2</dd>
+          </dl>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guibox -->
+    <section class="band dark" id="guibox">
+      <div class="wrap">
+        <p class="kicker" data-i18n="gb.kicker">Na Guibox</p>
+        <h2 data-i18n="gb.title">Duas aplicações que a fábrica usa todos os dias</h2>
+        <p class="sub" data-i18n="gb.sub">A Guibox faz caixas e embalagens de cartão em Guimarães. O código e os ecrãs são da empresa, por isso aqui explico o problema e como o resolvi.</p>
+
+        <div class="cases">
+          <article class="case">
+            <p class="tag">Python · FastAPI · OR-Tools · React</p>
+            <h3 data-i18n="gb.r.t">Planeador de rotas de entrega</h3>
+            <dl>
+              <dt data-i18n="lbl.problem">O problema</dt>
+              <dd data-i18n="gb.r.prob">Todos os dias alguém decidia à mão que camião levava cada encomenda, com paletes de tamanhos diferentes, camiões que fazem mais de uma viagem e transportadoras externas quando a frota não chega.</dd>
+              <dt data-i18n="lbl.how">Como o resolvi</dt>
+              <dd data-i18n="gb.r.how">Modelei-o como um problema de roteamento de veículos com capacidade e resolvi-o com OR-Tools numa API em FastAPI, com distâncias reais de estrada. O planeador recebe uma proposta que pode ajustar antes de aprovar.</dd>
+            </dl>
+          </article>
+          <article class="case">
+            <p class="tag">Node.js · TypeScript · React · SQL Server</p>
+            <h3 data-i18n="gb.p.t">Picking com leitura de códigos de barras</h3>
+            <dl>
+              <dt data-i18n="lbl.problem2">O problema</dt>
+              <dd data-i18n="gb.p.prob">Na expedição, na receção e no inventário, um erro de leitura chegava ao ERP e só se descobria mais tarde, quando já era difícil de corrigir.</dd>
+              <dt data-i18n="lbl.how2">Como o resolvi</dt>
+              <dd data-i18n="gb.p.how">Uma aplicação para terminais móveis que valida cada leitura no momento, com limites de tolerância por linha de encomenda e as mesmas regras repetidas na API. Os operadores usam-na todos os dias.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos">
+      <div class="wrap">
+        <p class="kicker" data-i18n="pj.kicker">Projetos próprios</p>
+        <h2 data-i18n="pj.title">Coisas que fiz porque eu ou alguém perto de mim precisava</h2>
+
+        <article class="project">
+          <div class="project-text">
+            <p class="tag">ASP.NET Core 10 · React · PostgreSQL</p>
+            <h3>Nola <span data-i18n="pj.nola.what">planeamento de casamentos</span></h3>
+            <p data-i18n="pj.nola.p1">Surgiu para planear o casamento de amigos e o meu. Convidados, mesas, orçamento, fornecedores e o cronograma do dia ficam num só sítio, partilhado pelos dois noivos e editado em tempo real.</p>
+            <ul>
+              <li data-i18n="pj.nola.l1">A planta das mesas é desenhada com as medidas reais da sala.</li>
+              <li data-i18n="pj.nola.l2">A quinta recebe um link com a lista por mesa e a ficha da cozinha, com menus e alergias.</li>
+              <li data-i18n="pj.nola.l3">Os dados de cada casamento ficam isolados com Row-Level Security no PostgreSQL.</li>
+            </ul>
+            <a class="link" href="https://nolaweddings.pt" target="_blank" rel="noopener">nolaweddings.pt ↗</a>
+          </div>
+          <div class="shots">
+            <img class="shot wide" src="assets/img/nola-planta.jpg" alt="Planta das mesas da Nola numa sala de 24 por 18 metros, com os convidados à esquerda" loading="lazy" width="1600" height="1000" data-i18n-alt="pj.nola.alt1">
+            <img class="shot wide back" src="assets/img/nola-painel.jpg" alt="Painel da Nola com os dias até ao casamento, convidados sentados e orçamento" loading="lazy" width="1600" height="1000" data-i18n-alt="pj.nola.alt2">
+          </div>
+        </article>
+
+        <article class="project flip">
+          <div class="project-text">
+            <p class="tag">ASP.NET Core 10 · React · PWA</p>
+            <h3>Duora <span data-i18n="pj.duora.what">treino a dois e em grupo</span></h3>
+            <p data-i18n="pj.duora.p1">As apps de treino são feitas para uma pessoa só. Na Duora cada um segue o seu plano e vê o dos outros, e dá para treinar em grupo ao vivo mesmo em ginásios diferentes.</p>
+            <ul>
+              <li data-i18n="pj.duora.l1">Antes de treinar diz como estás. Com pouca energia, sono ou dor o treino fica mais leve.</li>
+              <li data-i18n="pj.duora.l2">A carga só sobe quando as duas últimas sessões chegaram ao topo das repetições.</li>
+              <li data-i18n="pj.duora.l3">Planos gerados por IA e validados contra 880 exercícios, com regras de recurso se a IA falhar.</li>
+            </ul>
+          </div>
+          <div class="shots phones">
+            <img class="shot phone" src="assets/img/duora-inicio.jpg" alt="Início da Duora com os treinos da semana dos dois" loading="lazy" width="507" height="1100" data-i18n-alt="pj.duora.alt1">
+            <img class="shot phone" src="assets/img/duora-descanso.jpg" alt="Treino na Duora com o descanso entre séries" loading="lazy" width="507" height="1100" data-i18n-alt="pj.duora.alt2">
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-text">
+            <p class="tag">ASP.NET Core 10 · React · PostgreSQL</p>
+            <h3>Tandio <span data-i18n="pj.tandio.what">pedidos por QR code</span></h3>
+            <p data-i18n="pj.tandio.p1">Para restaurantes de sushi à discrição, onde cada ronda de pedidos passa pelo empregado. O cliente pede pelo QR da mesa sem instalar nada e a cozinha recebe no tablet.</p>
+            <ul>
+              <li data-i18n="pj.tandio.l1">Nenhum pedido se perde nem se repete quando a rede falha, graças a chaves de idempotência.</li>
+              <li data-i18n="pj.tandio.l2">A ementa pode ser importada de uma foto ou PDF e revista antes de ser publicada.</li>
+            </ul>
+          </div>
+          <div class="shots">
+            <div class="order" aria-hidden="true">
+              <p class="order-head"><span data-i18n="pj.tandio.table">Mesa 7</span><span data-i18n="pj.tandio.round">Ronda 3</span></p>
+              <p class="order-line"><span>Sashimi de salmão</span><b>×2</b></p>
+              <p class="order-line"><span>Uramaki de atum</span><b>×1</b></p>
+              <p class="order-line"><span>Gyoza</span><b>×3</b></p>
+              <p class="order-ok" data-i18n="pj.tandio.ok">Na cozinha</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Fora do trabalho -->
+    <section class="band" id="fora">
+      <div class="wrap">
+        <p class="kicker" data-i18n="out.kicker">Fora do trabalho</p>
+        <h2 data-i18n="out.title">O que faço quando ninguém me pede</h2>
+
+        <div class="also">
+          <article>
+            <p class="tag">Node.js · Express</p>
+            <h3>Dá nas Vistas</h3>
+            <p data-i18n="pj.dnv.p">Um serviço para pôr pequenos negócios do Norte a aparecer no Google, como padarias, cafés e cabeleireiros. O site mostra o que está incluído, o preço e a garantia, sem cookies nem serviços de terceiros.</p>
+          </article>
+          <article>
+            <p class="tag">Node.js · Express</p>
+            <h3>Tornearia Ruivanense</h3>
+            <p data-i18n="pj.torn.p">O site de uma oficina de tornearia e serralharia de Ruivães, em Famalicão, que ainda não tinha presença online. Mostra os serviços e os trabalhos feitos e recebe pedidos de orçamento.</p>
+          </article>
+          <article>
+            <p class="tag">Luau · Roblox</p>
+            <h3 data-i18n="pj.roblox.t">Jogos para o Roblox</h3>
+            <p data-i18n="pj.roblox.p">O Bonk &amp; Haul! é um party game em que duplas presas por uma corda competem pelo mesmo objetivo. O Turbo Island é um jogo de carros, motas e aviões, com uma garagem para cada jogador.</p>
+          </article>
+        </div>
+
+        <p class="hobbies" data-i18n="out.hobbies">Quando não estou a programar, vejo Fórmula 1 e jogo ténis com amigos.</p>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="band contact" id="contacto">
+      <div class="wrap contact-in">
+        <div>
+          <p class="kicker" data-i18n="ct.kicker">Contacto</p>
+          <h2 data-i18n="ct.title">Vamos falar?</h2>
+          <p class="sub" data-i18n="ct.sub">Procuro uma equipa de backend ou full-stack, numa empresa de produto, de consultoria ou numa startup. Porto, Braga ou remoto.</p>
+        </div>
+        <ul class="links">
+          <li><a href="mailto:fabio04dev@gmail.com"><span>Email</span>fabio04dev@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/f%C3%A1bio-oliveira-1b399a319" target="_blank" rel="noopener"><span>LinkedIn</span>fábio-oliveira-1b399a319</a></li>
+          <li><a href="https://github.com/fabiooliveira102004" target="_blank" rel="noopener"><span>GitHub</span>fabiooliveira102004</a></li>
+          <li><a id="cv-link-2" href="assets/cv/CV_FabioOliveira_PT.pdf" download><span>CV</span><em data-i18n="ct.cv">Currículo em PDF</em></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>© 2026 Fábio Oliveira</p>
+    <p data-i18n="foot">Feito à mão, sem cookies nem rastreio.</p>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
