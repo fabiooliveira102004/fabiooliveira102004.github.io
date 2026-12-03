@@ -18,7 +18,7 @@
   const PT_ALT = new Map(altNodes.map((el) => [el, el.getAttribute('alt')]));
   const ariaNodes = $$('[data-i18n-aria]');
   const PT_ARIA = new Map(ariaNodes.map((el) => [el, el.getAttribute('aria-label')]));
-  let onLang = () => {}; // o contacto usa isto para refazer a hora e o assunto
+  let onLang = () => {}; // o contacto usa isto para refazer o assunto do email
   let lang = 'pt';
   let redrawFlow = () => {}; // definida mais abaixo, quando o fluxograma existe
 
@@ -80,13 +80,12 @@
     clips.forEach((v) => clipSpy.observe(v));
   }
 
-  /* ---------- Contacto: email com o assunto já escrito, copiar o endereço e a hora em Portugal ---------- */
+  /* ---------- Contacto: email com o assunto já escrito e copiar o endereço ---------- */
   const mailBox = $('[data-mail]');
   if (mailBox) {
     const go = $('[data-mail-go]', mailBox);
     const to = $('.mail-to', mailBox).textContent.trim();
     const copy = $('[data-copy]', mailBox);
-    const clock = $('[data-clock]');
     const mailHref = () => {
       const subject = $('input:checked + span', mailBox).textContent.trim();
       const body = lang === 'en' ? 'Hi Fábio,\n\n' : 'Olá Fábio,\n\n';
@@ -104,14 +103,7 @@
         copy.t = setTimeout(() => { copy.classList.remove('ok'); label.textContent = lang === 'en' ? window.EN['ct.copy'] : 'Copiar'; }, 1800);
       });
     }
-    const tick = () => {
-      const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
-      if (lang === 'en') { const h = +p.hour % 12 || 12; clock.textContent = `${h}:${p.minute} ${+p.hour < 12 ? 'am' : 'pm'} in Portugal`; }
-      else clock.textContent = `${p.hour}h${p.minute} em Portugal`;
-      clock.hidden = false;
-    };
-    tick(); setInterval(tick, 20000);
-    onLang = () => { mailHref(); tick(); };
+    onLang = mailHref;
     onLang();
   }
 
@@ -291,6 +283,8 @@
   /* ---------- Ciclo de animação ---------- */
   const bar = $('.progress span');
   const photo = $('.hero-photo');
+  const wideHero = matchMedia('(min-width: 1001px)'); // no telemóvel a foto fica por cima do texto e não pode descer
+  wideHero.addEventListener('change', () => { photo.style.translate = ''; });
   const cards = $$('.pcard');
   let lastY = scrollY; let velocity = 0;
 
@@ -312,7 +306,7 @@
       if (-mx >= half) mx += half;
       track.style.transform = `translate3d(${mx}px,0,0)`;
 
-      if (y < innerHeight * 1.2) photo.style.translate = `0 ${y * 0.18}px`;
+      if (wideHero.matches && y < innerHeight * 1.2) photo.style.translate = `0 ${y * 0.18}px`;
 
       for (let i = 0; i < cards.length - 1; i++) {
         const next = cards[i + 1].getBoundingClientRect();

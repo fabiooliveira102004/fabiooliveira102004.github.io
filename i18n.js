@@ -122,7 +122,7 @@ window.EN = {
 
 
   "ct.t1": "Contact",
-  "ct.status": "Available now",
+  "ct.status": "Available to join new projects and teams",
   "ct.write": "Write to me",
   "ct.to": "To",
   "ct.copy": "Copy",
