@@ -228,10 +228,13 @@ nav a:hover, nav a.on { color: var(--cream); }
 .stackcards { width: min(1320px, 100% - 2 * var(--pad)); margin: clamp(56px, 7vw, 96px) auto 0; }
 .pcard { position: sticky; top: calc(96px + var(--n, 0) * 18px); display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 4vw, 64px); align-items: center; min-height: min(78vh, 720px); padding: clamp(28px, 4vw, 56px); border-radius: 32px; margin-bottom: 8vh; transform-origin: 50% 0; overflow: hidden; will-change: transform; }
 .pcard > * { min-width: 0; }
-.pcard.nola { --n: 0; background: #1b2a22; color: var(--cream); }
-.pcard.duora { --n: 1; background: var(--blue); color: var(--cream); }
-.pcard.tandio { --n: 2; background: var(--ink); color: var(--cream); }
-.pcard.dnv { --n: 3; background: #2b2f36; color: var(--cream); margin-bottom: 0; grid-template-columns: 1fr 1.45fr; }
+/* Cada cartão com a cor da própria app: Nola ameixa, Duora verde, Tandio roxo, Dá nas Vistas laranja.
+   Na Duora e no Dá nas Vistas o texto é escuro, como nas apps, para se ler bem em cima da cor. */
+.pcard { background: var(--pc-bg); color: var(--pc-fg); }
+.pcard.nola { --n: 0; --pc-bg: #7a2e4d; --pc-fg: #fff; }
+.pcard.duora { --n: 1; --pc-bg: #12b76a; --pc-fg: #06281a; }
+.pcard.tandio { --n: 2; --pc-bg: #3a1c4d; --pc-fg: #fff; }
+.pcard.dnv { --n: 3; --pc-bg: #e8590c; --pc-fg: #0e1116; margin-bottom: 0; grid-template-columns: 1fr 1.45fr; }
 .pcard.nola, .pcard.tandio { grid-template-columns: 1fr 1.45fr; }
 .pcard.dnv h3 { font-size: clamp(48px, 6vw, 96px); letter-spacing: -.045em; word-spacing: .08em; }
 .pnum { font: 500 14px var(--mono); opacity: .7; }
@@ -239,8 +242,7 @@ nav a:hover, nav a.on { color: var(--cream); }
 .pwhat { font: italic 400 clamp(24px, 2.4vw, 34px)/1.1 var(--serif); margin-bottom: 22px; }
 .pcard-text > p:not(.pnum):not(.pwhat) { font-size: 18px; max-width: 42ch; opacity: .88; text-wrap: pretty; }
 .pcard .chips li { border-color: currentColor; opacity: .85; }
-.pcard.nola .chips li:hover, .pcard.tandio .chips li:hover, .pcard.dnv .chips li:hover { color: var(--ink); background: var(--cream); }
-.pcard.duora .chips li:hover { color: var(--blue); background: var(--cream); }
+.pcard .chips li:hover { color: var(--pc-bg); background: var(--pc-fg); border-color: var(--pc-fg); opacity: 1; }
 .plink { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-weight: 600; font-size: 18px; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
 .plink i { font-style: normal; transition: transform .35s var(--ease); }
 .plink:hover i { transform: translate(3px, -3px); }
