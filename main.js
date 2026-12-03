@@ -86,7 +86,7 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   $$('[data-split], .reveal, .huge, .pcard-media, .pcard-text, .flow').forEach((el) => seen.observe(el));
   $$('.principles, .also, .links, .flow-nodes').forEach((group) => {
-    [...group.children].forEach((c, i) => c.style.setProperty('--d', `${i * 0.08}s`));
+    [...group.children].forEach((c, i) => c.style.setProperty('--d', `${i * (group.matches('.flow-nodes') ? 0.06 : 0.08)}s`));
   });
 
   /* ---------- Secção ativa no menu: um fundo desliza para o separador certo ---------- */
@@ -179,7 +179,7 @@
       if (c.acc) el.classList.add('acc');
       wires.appendChild(el);
       el.style.setProperty('--len', `${Math.ceil(el.getTotalLength()) + 1}`);
-      el.style.setProperty('--d', `${0.3 + i * 0.14}s`);
+      el.style.setProperty('--d', `${0.5 + i * 0.12}s`);
       paths[c.id] = el;
       if (c.label) {
         const lab = $(`.flow-label[data-for="${c.label}"]`, flow);

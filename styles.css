@@ -191,7 +191,7 @@ nav a:hover, nav a.on { color: var(--cream); }
 .flow-nodes { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-areas: "a b c" "f e d"; column-gap: clamp(56px, 6vw, 96px); row-gap: 120px; align-items: start; }
 [data-node="a"] { grid-area: a; } [data-node="b"] { grid-area: b; } [data-node="c"] { grid-area: c; }
 [data-node="d"] { grid-area: d; } [data-node="e"] { grid-area: e; } [data-node="f"] { grid-area: f; }
-.node { position: relative; padding: 24px 24px 26px; border: 1px solid var(--ln); border-radius: 22px; background: color-mix(in srgb, var(--bg) 92%, var(--fg) 8%); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease), border-color .4s, box-shadow .4s; transition-delay: var(--d, 0s), var(--d, 0s), var(--d, 0s), 0s, 0s; }
+.node { position: relative; padding: 24px 24px 26px; border: 1px solid var(--ln); border-radius: 22px; background: color-mix(in srgb, var(--bg) 92%, var(--fg) 8%); transition: opacity .7s var(--ease), transform .7s var(--ease), filter .9s var(--ease), border-color .4s, box-shadow .4s; transition-delay: var(--d, 0s), var(--d, 0s), var(--d, 0s), 0s, 0s; }
 .node.active { border-color: var(--acc); box-shadow: 0 0 0 5px color-mix(in srgb, var(--acc) 18%, transparent), 0 30px 60px -30px rgba(0, 0, 0, .6); }
 .node-n { font: 500 13px var(--mono); color: var(--acc); }
 .node h3 { font: 700 26px/1.05 var(--sans); letter-spacing: -.03em; margin: 8px 0 8px; }
@@ -203,6 +203,10 @@ nav a:hover, nav a.on { color: var(--cream); }
 .tags li:hover { background: var(--fg); color: var(--bg); }
 /* Decisão: um losango como nos fluxogramas */
 .decision { display: grid; justify-items: center; margin-top: -17px; }
+/* As caixas entram com o fluxograma e um pouco antes das setas, para nunca haver setas sem caixas */
+.flow .node, .flow .decision { opacity: 0; transform: translateY(20px); }
+.decision { transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0s); }
+.flow.in .node, .flow.in .decision { opacity: 1; transform: none; }
 .diamond { width: 122px; height: 122px; display: grid; place-items: center; border: 1.5px solid var(--acc); border-radius: 10px; background: var(--bg); transform: rotate(45deg); transition: box-shadow .4s, background-color .4s; }
 .diamond span { transform: rotate(-45deg); font: 600 15px/1.15 var(--sans); text-align: center; width: 130px; text-wrap: balance; }
 .decision.active .diamond { box-shadow: 0 0 0 5px color-mix(in srgb, var(--acc) 22%, transparent); }
@@ -295,7 +299,7 @@ nav a:hover, nav a.on { color: var(--cream); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; }
-  .line .word, [data-split] .w > span, .reveal, .hero-foot, .hero-role, .hero-avail, .tilt, .tilt img, .badge, .pcard-media, .pcard-text > *, .node { transform: none !important; filter: none !important; opacity: 1 !important; clip-path: none !important; transition: opacity .2s !important; }
+  .line .word, [data-split] .w > span, .reveal, .hero-foot, .hero-role, .hero-avail, .tilt, .tilt img, .badge, .pcard-media, .pcard-text > *, .node, .flow .decision { transform: none !important; filter: none !important; opacity: 1 !important; clip-path: none !important; transition: opacity .2s !important; }
   .net-lines path { stroke-dashoffset: 0; transition: none; }
   .stop { opacity: 1; }
   .truck, .packet { display: none; }
