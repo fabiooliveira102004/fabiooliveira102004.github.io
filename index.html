@@ -96,7 +96,7 @@
     <div class="marquee-clip">
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
-          <span>C# / .NET</span><b>✦</b><span class="it">Node.js</span><b>✦</b><span>TypeScript</span><b>✦</b><span class="it">Python</span><b>✦</b><span>React</span><b>✦</b><span class="it">PostgreSQL</span><b>✦</b><span>SQL Server</span><b>✦</b><span class="it">Docker</span><b>✦</b><span>GitHub Actions</span><b>✦</b><span class="it">GitLab</span><b>✦</b><span>Java</span><b>✦</b>
+          <span>C# / .NET</span><b></b><span class="it">Node.js</span><b></b><span>TypeScript</span><b></b><span class="it">Python</span><b></b><span>React</span><b></b><span class="it">PostgreSQL</span><b></b><span>SQL Server</span><b></b><span class="it">Docker</span><b></b><span>GitHub Actions</span><b></b><span class="it">GitLab</span><b></b><span>Java</span><b></b>
         </div>
       </div>
     </div>
@@ -108,7 +108,7 @@
         <h2 class="big" data-split data-i18n="about.title">Gosto de perceber o problema antes de escrever código.</h2>
         <div class="about-grid">
 <div class="about-col">
-          <p class="about-text reveal" data-i18n="about.p1">Sou de Vila Nova de Famalicão e licenciei-me em Engenharia Informática no Politécnico do Porto. Comecei a fazer websites para clientes e fui descendo para o que está por trás: APIs, bases de dados e integração com ERPs.</p>
+          <p class="about-text reveal" data-i18n="about.p1">Sou de Vila Nova de Famalicão e licenciei-me em Engenharia Informática no Politécnico do Porto. Comecei a fazer websites para clientes e fui descendo para o que está por trás deles, como APIs, bases de dados e integração com ERPs.</p>
             <p class="about-off reveal"><b data-i18n="about.off.t">Fora do código</b> <span data-i18n="about.off">vejo todas as corridas de F1, jogo ténis com amigos e gosto de jogar.</span></p>
           </div>
           <ol class="principles">
@@ -333,7 +333,7 @@
             <p class="pnum">04</p>
             <h3>Dá nas Vistas</h3>
             <p class="pwhat" data-i18n="pj.dnv.what">Negócios locais no Google</p>
-            <p data-i18n="pj.dnv.p">O site do meu serviço para pôr pequenos negócios do Norte no Google e o painel privado que o gere: pedidos de visita, pagamentos, procura de negócios sem site no mapa e uma rota de visitas pelo caminho mais curto.</p>
+            <p data-i18n="pj.dnv.p">O site do meu serviço para pôr pequenos negócios do Norte no Google e o painel privado que o gere. Trata dos pedidos de visita e dos pagamentos, encontra no mapa negócios sem site e traça a rota de visitas mais curta.</p>
             <ul class="chips"><li>Node.js</li><li>Express</li><li>PostgreSQL</li></ul>
           </div>
           <div class="pcard-media">
@@ -351,10 +351,32 @@
     <section class="contact" id="contacto" data-theme="ink">
       <div class="wrap">
         <p class="mono-label" data-i18n="ct.kicker">Contacto</p>
-        <h2 class="huge"><span class="line"><span class="word" data-i18n="ct.t1">Vamos</span></span> <span class="line"><span class="word serif" data-i18n="ct.t2">falar?</span></span></h2>
-        <p class="contact-sub reveal" data-i18n="ct.sub">Procuro uma equipa de backend ou full-stack, numa empresa de produto, numa consultora ou numa startup. Porto, Braga ou remoto.</p>
+        <h2 class="huge ct-title" aria-label="Mais um na equipa?" data-i18n-aria="ct.aria"><span class="line"><span class="word" data-i18n="ct.t1">Equipa</span></span> <span class="line"><span class="word serif plus" aria-hidden="true">+<span class="odo"><span class="odo-in"><span>0</span><span>1</span></span></span>?</span></span></h2>
+        <div class="ct-grid">
+          <div class="ct-left">
+            <p class="contact-sub reveal" data-i18n="ct.sub">Procuro uma equipa de backend ou full-stack, numa empresa de produto, numa consultora ou numa startup. Porto, Braga ou remoto.</p>
+            <p class="ct-status reveal"><span class="dot" aria-hidden="true"></span><span data-i18n="ct.status">Disponível agora</span><span class="ct-clock" data-clock hidden></span></p>
+          </div>
+          <div class="mail reveal" data-mail>
+            <p class="mono-label" data-i18n="ct.write">Escreve-me</p>
+            <div class="mail-row">
+              <span class="mail-k" data-i18n="ct.to">Para</span>
+              <a class="mail-to" href="mailto:fabio04dev@gmail.com">fabio04dev@gmail.com</a>
+              <button type="button" class="mail-copy" data-copy="fabio04dev@gmail.com" hidden><span data-i18n="ct.copy">Copiar</span></button>
+            </div>
+            <fieldset class="mail-row">
+              <legend class="mail-k" data-i18n="ct.subj">Assunto</legend>
+              <div class="mail-chips">
+                <label><input type="radio" name="assunto" checked><span data-i18n="ct.s1">Vaga de backend</span></label>
+                <label><input type="radio" name="assunto"><span data-i18n="ct.s2">Vaga full-stack</span></label>
+                <label><input type="radio" name="assunto"><span data-i18n="ct.s3">Marcar uma conversa</span></label>
+                <label><input type="radio" name="assunto"><span data-i18n="ct.s4">Outra coisa</span></label>
+              </div>
+            </fieldset>
+            <a class="mail-go" data-mail-go href="mailto:fabio04dev@gmail.com"><span data-i18n="ct.go">Abrir no email</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </div>
         <ul class="links">
-          <li class="reveal"><a href="mailto:fabio04dev@gmail.com"><span class="mono-label">Email</span><strong>fabio04dev@gmail.com</strong><i aria-hidden="true">↗</i></a></li>
           <li class="reveal"><a href="https://www.linkedin.com/in/f%C3%A1bio-oliveira-1b399a319" target="_blank" rel="noopener"><span class="mono-label">LinkedIn</span><strong>fábio-oliveira-1b399a319</strong><i aria-hidden="true">↗</i></a></li>
           <li class="reveal"><a href="https://github.com/fabiooliveira102004" target="_blank" rel="noopener"><span class="mono-label">GitHub</span><strong>fabiooliveira102004</strong><i aria-hidden="true">↗</i></a></li>
           <li class="reveal"><a data-cv href="assets/cv/CV_FabioOliveira_PT.pdf" target="_blank" rel="noopener"><span class="mono-label">CV</span><strong data-i18n="ct.cv">Ver o currículo</strong><i aria-hidden="true">↗</i></a></li>

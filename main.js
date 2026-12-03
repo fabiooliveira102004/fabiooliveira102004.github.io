@@ -16,6 +16,9 @@
   const altNodes = $$('[data-i18n-alt]');
   const PT = new Map(textNodes.map((el) => [el, el.textContent.trim()]));
   const PT_ALT = new Map(altNodes.map((el) => [el, el.getAttribute('alt')]));
+  const ariaNodes = $$('[data-i18n-aria]');
+  const PT_ARIA = new Map(ariaNodes.map((el) => [el, el.getAttribute('aria-label')]));
+  let onLang = () => {}; // o contacto usa isto para refazer a hora e o assunto
   let lang = 'pt';
   let redrawFlow = () => {}; // definida mais abaixo, quando o fluxograma existe
 
@@ -38,12 +41,14 @@
       const key = el.dataset.i18nAlt;
       el.setAttribute('alt', en && window.EN[key] ? window.EN[key] : PT_ALT.get(el));
     }
+    for (const el of ariaNodes) el.setAttribute('aria-label', en && window.EN[el.dataset.i18nAria] ? window.EN[el.dataset.i18nAria] : PT_ARIA.get(el));
     root.lang = en ? 'en' : 'pt';
     btn.textContent = en ? 'PT' : 'EN';
     btn.setAttribute('aria-label', en ? 'Mudar para português' : 'Change language to English');
     for (const a of cvLinks) a.href = `assets/cv/CV_FabioOliveira_${en ? 'EN' : 'PT'}.pdf`;
     try { localStorage.setItem('lang', lang); } catch (_) { /* modo privado */ }
     redrawFlow();
+    onLang();
     requestAnimationFrame(moveInd);
   }
 
@@ -73,6 +78,41 @@
       if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
     }), { threshold: 0.35 });
     clips.forEach((v) => clipSpy.observe(v));
+  }
+
+  /* ---------- Contacto: email com o assunto já escrito, copiar o endereço e a hora em Portugal ---------- */
+  const mailBox = $('[data-mail]');
+  if (mailBox) {
+    const go = $('[data-mail-go]', mailBox);
+    const to = $('.mail-to', mailBox).textContent.trim();
+    const copy = $('[data-copy]', mailBox);
+    const clock = $('[data-clock]');
+    const mailHref = () => {
+      const subject = $('input:checked + span', mailBox).textContent.trim();
+      const body = lang === 'en' ? 'Hi Fábio,\n\n' : 'Olá Fábio,\n\n';
+      go.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+    $$('input', mailBox).forEach((r) => r.addEventListener('change', mailHref));
+    if (navigator.clipboard) {
+      copy.hidden = false;
+      const label = $('span', copy);
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(copy.dataset.copy); } catch (_) { return; }
+        copy.classList.add('ok');
+        label.textContent = lang === 'en' ? window.EN['ct.copied'] : 'Copiado';
+        clearTimeout(copy.t);
+        copy.t = setTimeout(() => { copy.classList.remove('ok'); label.textContent = lang === 'en' ? window.EN['ct.copy'] : 'Copiar'; }, 1800);
+      });
+    }
+    const tick = () => {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+      if (lang === 'en') { const h = +p.hour % 12 || 12; clock.textContent = `${h}:${p.minute} ${+p.hour < 12 ? 'am' : 'pm'} in Portugal`; }
+      else clock.textContent = `${p.hour}h${p.minute} em Portugal`;
+      clock.hidden = false;
+    };
+    tick(); setInterval(tick, 20000);
+    onLang = () => { mailHref(); tick(); };
+    onLang();
   }
 
   const themeSpy = new IntersectionObserver((entries) => {
