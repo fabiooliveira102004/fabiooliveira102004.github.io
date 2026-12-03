@@ -37,6 +37,7 @@
     </nav>
     <div class="top-actions">
       <button class="lang" id="lang" type="button" aria-label="Change language to English">EN</button>
+      <a class="lang cv-pill" data-cv href="assets/cv/CV_FabioOliveira_PT.pdf" target="_blank" rel="noopener">CV</a>
       <a class="pill" href="#contacto" data-i18n="nav.talk">Falar comigo</a>
     </div>
   </header>
@@ -63,7 +64,7 @@
       </svg>
 
       <div class="hero-grid">
-        <p class="hero-role mono-label"><span data-i18n="hero.role">Software Engineer</span><br><span data-i18n="hero.role2">Backend e full-stack</span></p>
+        <p class="hero-role mono-label"><span data-i18n="hero.role">Software Engineer</span><br><span data-i18n="hero.role2">Backend e full-stack</span><br><span data-i18n="hero.role3">Licenciado em Eng. Informática</span></p>
         <h1 class="hero-name" aria-label="Fábio Oliveira">
           <span class="line"><span class="word letters" aria-hidden="true">Fábio</span></span>
           <span class="line"><span class="word serif" aria-hidden="true">Oliveira</span></span>
@@ -82,8 +83,9 @@
         <div class="hero-foot">
           <p class="hero-lead" data-i18n="hero.lead">Preparado para resolver problemas que se veem no dia a dia.</p>
           <div class="cta">
-            <a class="btn magnetic" href="#percurso"><span data-i18n="hero.cta1">Ver percurso</span><i aria-hidden="true">↓</i></a>
-            <a class="btn ghost magnetic" id="cv-link" href="assets/cv/CV_FabioOliveira_PT.pdf" download><span data-i18n="hero.cta2">Descarregar CV</span><i aria-hidden="true">↗</i></a>
+            <a class="btn magnetic" data-cv href="assets/cv/CV_FabioOliveira_PT.pdf" target="_blank" rel="noopener"><span data-i18n="hero.cta2">Ver CV</span><i aria-hidden="true">↗</i></a>
+            <a class="btn ghost magnetic" href="#percurso"><span data-i18n="hero.cta1">Ver percurso</span><i aria-hidden="true">↓</i></a>
+            <a class="dl" data-cv="dl" href="assets/cv/CV_FabioOliveira_PT.pdf" download><span data-i18n="cv.dl">Descarregar PDF</span> <i aria-hidden="true">↓</i></a>
           </div>
         </div>
         <p class="hero-avail"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.avail">Disponível para trabalhar em Porto, Braga ou remoto</span></p>
@@ -105,7 +107,10 @@
         <p class="mono-label" data-i18n="about.kicker">Sobre mim</p>
         <h2 class="big" data-split data-i18n="about.title">Gosto de perceber o problema antes de escrever código.</h2>
         <div class="about-grid">
+<div class="about-col">
           <p class="about-text reveal" data-i18n="about.p1">Sou de Vila Nova de Famalicão e licenciei-me em Engenharia Informática no Politécnico do Porto. Comecei a fazer websites para clientes e fui descendo para o que está por trás: APIs, bases de dados e integração com ERPs.</p>
+            <p class="about-off reveal"><b data-i18n="about.off.t">Fora do código</b> <span data-i18n="about.off">vejo todas as corridas de F1, jogo ténis com amigos e gosto de jogar. Dois jogos acabei por fazê-los eu, no Roblox.</span></p>
+          </div>
           <ol class="principles">
             <li class="reveal"><span class="n">01</span><div><h3 data-i18n="pr.1t">Começo pelas pessoas</h3><p data-i18n="pr.1p">Levanto requisitos com quem vai usar o sistema, no sítio onde o vai usar.</p></div></li>
             <li class="reveal"><span class="n">02</span><div><h3 data-i18n="pr.2t">Dados certos</h3><p data-i18n="pr.2p">Valido no ecrã e outra vez na API, e escrevo testes para cada regra.</p></div></li>
@@ -115,7 +120,7 @@
       </div>
     </section>
 
-    <!-- Percurso: linha do tempo horizontal no PC, lista no telemóvel -->
+    <!-- Percurso: linha do tempo vertical, com a linha a encher com o scroll -->
     <section class="path" id="percurso" data-theme="cream">
       <div class="path-pin">
         <div class="path-head wrap">
@@ -128,7 +133,7 @@
           </div>
         </div>
 
-        <div class="track-wrap">
+        <div class="track-wrap wrap">
           <ol class="htrack">
             <li class="step work">
               <p class="when">2026</p>
@@ -325,26 +330,8 @@
       </div>
     </section>
 
-    <!-- Fora do código -->
-    <section class="off" id="fora" data-theme="ink">
-      <div class="wrap off-grid">
-        <div class="off-text">
-          <p class="mono-label" data-i18n="out.kicker">Fora do código</p>
-          <h2 class="big" data-split data-i18n="out.title">Fórmula&nbsp;1, ténis e jogos.</h2>
-          <p class="off-p reveal" data-i18n="out.p">Vejo todas as corridas de F1, jogo ténis com amigos e gosto de jogar. Alguns jogos acabei por fazê-los eu, no Roblox: o Bonk &amp; Haul!, em que duplas presas por uma corda competem pelo mesmo objetivo, e o Turbo Island, com carros, motas e aviões.</p>
-        </div>
-
-        <div class="game reveal" id="game">
-          <p class="game-top mono-label"><span data-i18n="game.title">Teste de reação</span><span class="best"><span data-i18n="game.best">Melhor</span> <b id="best">—</b></span></p>
-          <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-          <p class="game-msg" id="game-msg" aria-live="polite" data-i18n="game.idle">Carrega quando as luzes se apagarem.</p>
-          <button class="btn game-btn" id="game-btn" type="button" data-i18n="game.start">Começar</button>
-        </div>
-      </div>
-    </section>
-
     <!-- Contacto -->
-    <section class="contact" id="contacto" data-theme="cream">
+    <section class="contact" id="contacto" data-theme="ink">
       <div class="wrap">
         <p class="mono-label" data-i18n="ct.kicker">Contacto</p>
         <h2 class="huge"><span class="line"><span class="word" data-i18n="ct.t1">Vamos</span></span> <span class="line"><span class="word serif" data-i18n="ct.t2">falar?</span></span></h2>
@@ -353,7 +340,8 @@
           <li class="reveal"><a href="mailto:fabio04dev@gmail.com"><span class="mono-label">Email</span><strong>fabio04dev@gmail.com</strong><i aria-hidden="true">↗</i></a></li>
           <li class="reveal"><a href="https://www.linkedin.com/in/f%C3%A1bio-oliveira-1b399a319" target="_blank" rel="noopener"><span class="mono-label">LinkedIn</span><strong>fábio-oliveira-1b399a319</strong><i aria-hidden="true">↗</i></a></li>
           <li class="reveal"><a href="https://github.com/fabiooliveira102004" target="_blank" rel="noopener"><span class="mono-label">GitHub</span><strong>fabiooliveira102004</strong><i aria-hidden="true">↗</i></a></li>
-          <li class="reveal"><a id="cv-link-2" href="assets/cv/CV_FabioOliveira_PT.pdf" download><span class="mono-label">CV</span><strong data-i18n="ct.cv">Currículo em PDF</strong><i aria-hidden="true">↓</i></a></li>
+          <li class="reveal"><a data-cv href="assets/cv/CV_FabioOliveira_PT.pdf" target="_blank" rel="noopener"><span class="mono-label">CV</span><strong data-i18n="ct.cv">Ver o currículo</strong><i aria-hidden="true">↗</i></a></li>
+          <li class="reveal"><a data-cv="dl" href="assets/cv/CV_FabioOliveira_PT.pdf" download><span class="mono-label">PDF</span><strong data-i18n="ct.cvdl">Descarregar o currículo</strong><i aria-hidden="true">↓</i></a></li>
         </ul>
       </div>
       <footer class="foot wrap">

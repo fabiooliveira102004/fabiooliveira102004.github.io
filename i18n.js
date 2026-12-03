@@ -11,9 +11,11 @@ window.EN = {
 
   "hero.role": "Software Engineer",
   "hero.role2": "Backend and full-stack",
+  "hero.role3": "BSc in Computer Engineering",
+  "cv.dl": "Download PDF",
   "hero.lead": "Ready to solve the problems you see every day.",
   "hero.cta1": "See my path",
-  "hero.cta2": "Download CV",
+  "hero.cta2": "View CV",
   "hero.avail": "Available for work in Porto, Braga or remote",
   "hero.badge": "Available · Porto · Braga · Remote · ",
 
@@ -21,6 +23,8 @@ window.EN = {
   "about.photo": "Photo of Fábio Oliveira",
   "about.title": "I like to understand the problem before writing code.",
   "about.p1": "I'm from Vila Nova de Famalicão and graduated in Computer Engineering at the Polytechnic of Porto. I started out building websites for clients and kept moving towards what sits behind them: APIs, databases and ERP integration.",
+  "about.off.t": "Away from code",
+  "about.off": "I watch every F1 race, play tennis with friends and like playing games. I ended up making two of them myself, on Roblox.",
   "pr.1t": "People first",
   "pr.1p": "I gather requirements with the people who will use the system, where they will use it.",
   "pr.2t": "Correct data",
@@ -120,18 +124,12 @@ window.EN = {
   "pj.dnv.p": "A service that gets small businesses in the north of Portugal showing up on Google.",
   "pj.torn.p": "The first website of a turning workshop in Famalicão, with quote requests.",
 
-  "out.kicker": "Away from code",
-  "out.title": "Formula\u00a01, tennis and games.",
-  "out.p": "I watch every F1 race, play tennis with friends and like playing games. Some of them I ended up making myself, on Roblox: Bonk & Haul!, where pairs tied together by a rope compete for the same goal, and Turbo Island, with cars, motorbikes and planes.",
-  "game.title": "Reaction test",
-  "game.best": "Best",
-  "game.idle": "Press when the lights go out.",
-  "game.start": "Start",
 
   "ct.kicker": "Contact",
   "ct.t1": "Let's",
   "ct.t2": "talk.",
   "ct.sub": "I'm looking for a backend or full-stack team, at a product company, a consultancy or a startup. Porto, Braga or remote.",
-  "ct.cv": "CV in PDF",
+  "ct.cv": "View my CV",
+  "ct.cvdl": "Download my CV",
   "foot": "Handmade, with no cookies or tracking."
 };

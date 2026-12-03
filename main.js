@@ -1,5 +1,5 @@
-/* Comportamento do site: língua, cor de cada secção, scroll suave, percurso horizontal,
-   fluxograma de trabalho, teste de reação e animações ligadas ao scroll. Autor: Fábio Daniel Araújo Oliveira. Sem bibliotecas externas. */
+/* Comportamento do site: língua, cor de cada secção, linha do tempo, fluxograma de trabalho
+   e animações ligadas ao scroll. O scroll é sempre o do browser, sem ser alterado. Autor: Fábio Daniel Araújo Oliveira. Sem bibliotecas externas. */
 (function () {
   const root = document.documentElement;
   const body = document.body;
@@ -11,7 +11,7 @@
 
   /* ---------- Língua ---------- */
   const btn = $('#lang');
-  const cvLinks = [$('#cv-link'), $('#cv-link-2')];
+  const cvLinks = $$('[data-cv]');
   const textNodes = $$('[data-i18n]');
   const altNodes = $$('[data-i18n-alt]');
   const PT = new Map(textNodes.map((el) => [el, el.textContent.trim()]));
@@ -43,55 +43,9 @@
     btn.setAttribute('aria-label', en ? 'Mudar para português' : 'Change language to English');
     for (const a of cvLinks) a.href = `assets/cv/CV_FabioOliveira_${en ? 'EN' : 'PT'}.pdf`;
     try { localStorage.setItem('lang', lang); } catch (_) { /* modo privado */ }
-    game.reset();
     redrawFlow();
     requestAnimationFrame(moveInd);
   }
-
-  /* ---------- Teste de reação com as luzes da F1 ---------- */
-  const game = (function () {
-    const box = $('#game');
-    const lights = $('.lights', box);
-    const msg = $('#game-msg');
-    const go = $('#game-btn');
-    const bestEl = $('#best');
-    const T = {
-      pt: { start: 'Começar', wait: 'Espera…', now: 'Agora!', again: 'Outra vez', idle: 'Carrega quando as luzes se apagarem.', early: 'Partida falsa. Carregaste antes de as luzes se apagarem.', result: (ms) => `<b>${ms} ms</b>${ms < 250 ? ' Isso é tempo de piloto.' : ms < 350 ? ' Nada mal.' : ' Dá para melhorar.'}` },
-      en: { start: 'Start', wait: 'Wait…', now: 'Now!', again: 'Again', idle: 'Click when the lights go out.', early: 'Jump start. You clicked before the lights went out.', result: (ms) => `<b>${ms} ms</b>${ms < 250 ? ' That is driver pace.' : ms < 350 ? ' Not bad.' : ' Room to improve.'}` },
-    };
-    let state = 'idle'; let timers = []; let outAt = 0; let best = null;
-    try { best = Number(localStorage.getItem('best')) || null; } catch (_) { /* sem armazenamento */ }
-    const t = () => T[lang] || T.pt;
-    const clear = () => { timers.forEach(clearTimeout); timers = []; };
-    const showBest = () => { bestEl.textContent = best ? `${best} ms` : '—'; };
-
-    function reset() {
-      clear(); state = 'idle';
-      lights.dataset.on = '0'; lights.classList.remove('go');
-      msg.textContent = t().idle; go.textContent = t().start; showBest();
-    }
-    function start() {
-      clear(); state = 'lights';
-      lights.classList.remove('go'); lights.dataset.on = '0';
-      msg.textContent = t().wait; go.textContent = t().now;
-      for (let i = 1; i <= 5; i++) timers.push(setTimeout(() => { lights.dataset.on = String(i); }, i * 900));
-      const delay = 4500 + 200 + Math.random() * 2600;
-      timers.push(setTimeout(() => { lights.dataset.on = '0'; outAt = performance.now(); state = 'out'; }, delay));
-    }
-    function press() {
-      if (state === 'idle' || state === 'done') return start();
-      if (state === 'lights') { clear(); state = 'done'; lights.dataset.on = '0'; msg.textContent = t().early; go.textContent = t().again; return; }
-      if (state === 'out') {
-        const ms = Math.round(performance.now() - outAt);
-        state = 'done'; lights.classList.add('go');
-        if (!best || ms < best) { best = ms; try { localStorage.setItem('best', String(ms)); } catch (_) { /* sem armazenamento */ } }
-        msg.innerHTML = t().result(ms); go.textContent = t().again; showBest();
-      }
-    }
-    go.addEventListener('pointerdown', (e) => { e.preventDefault(); press(); });
-    go.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(); } });
-    return { reset };
-  })();
 
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (_) { /* modo privado */ }
@@ -145,46 +99,21 @@
   navLinks.forEach((a) => { const s = $(a.getAttribute('href')); if (s) spy.observe(s); });
   addEventListener('resize', moveInd);
 
-  /* ---------- Scroll suave com a roda do rato ---------- */
+  /* ---------- Ligações internas: descem até à secção, a contar com a ilha de cima ---------- */
   const maxScroll = () => root.scrollHeight - innerHeight;
-  let target = scrollY; let current = scrollY; let smoothing = false;
-  const useSmooth = !reduce && finePointer;
-  if (useSmooth) {
-    root.classList.add('smooth');
-    addEventListener('wheel', (e) => {
-      if (e.ctrlKey || e.defaultPrevented) return;
-      e.preventDefault();
-      const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
-      if (!smoothing) { current = scrollY; target = scrollY; }
-      target = Math.max(0, Math.min(maxScroll(), target + e.deltaY * unit));
-      smoothing = true;
-    }, { passive: false });
-  }
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const id = a.getAttribute('href');
     const el = id.length > 1 ? $(id) : null;
     if (!el) return;
     e.preventDefault();
-    const y = id === '#inicio' ? 0 : el.getBoundingClientRect().top + scrollY - (id === '#percurso' ? 0 : 90);
-    if (useSmooth) { current = scrollY; target = Math.min(maxScroll(), y); smoothing = true; }
-    else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    const y = id === '#inicio' ? 0 : el.getBoundingClientRect().top + scrollY - 90;
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     history.replaceState(null, '', id);
   }));
 
-  /* ---------- Percurso horizontal: a altura da secção dá o caminho a percorrer ---------- */
-  const path = $('#percurso');
+  /* ---------- Percurso: a linha do tempo enche à medida que se desce ---------- */
   const htrack = $('.htrack');
   const steps = $$('.step', htrack);
-  let travel = 0;
-  function sizePath() {
-    if (wide.matches && !reduce) {
-      travel = Math.max(0, htrack.scrollWidth - innerWidth);
-      path.style.height = `${travel + innerHeight}px`;
-    } else { travel = 0; path.style.height = ''; htrack.style.transform = ''; }
-  }
-  addEventListener('resize', sizePath);
-  addEventListener('load', sizePath);
-  sizePath();
 
   /* ---------- Como trabalho: as setas do fluxograma ligam as etapas e um ponto percorre o ciclo ---------- */
   const flow = $('#flow');
@@ -291,26 +220,15 @@
   track.innerHTML += track.innerHTML;
   let mx = 0;
 
-  /* ---------- Cursor, foto que inclina e rotas que seguem o rato ---------- */
-  let cursor = null; let cx = -100; let cy = -100; let tx = -100; let ty = -100;
+  /* ---------- Foto que inclina, rotas que seguem o rato e botões magnéticos ---------- */
   const tilt = $('.tilt'); const net = $('.net-lines');
   if (finePointer && !reduce) {
-    cursor = document.createElement('div');
-    cursor.className = 'cursor';
-    body.appendChild(cursor);
     addEventListener('pointermove', (e) => {
-      tx = e.clientX; ty = e.clientY; cursor.classList.add('on');
-      if (scrollY < innerHeight) {
-        const nx = e.clientX / innerWidth - 0.5; const ny = e.clientY / innerHeight - 0.5;
-        net.style.transform = `translate(${nx * -30}px, ${ny * -20}px)`;
-        tilt.style.transform = `rotateY(${nx * 14}deg) rotateX(${ny * -10}deg)`;
-      }
+      if (scrollY > innerHeight) return;
+      const nx = e.clientX / innerWidth - 0.5; const ny = e.clientY / innerHeight - 0.5;
+      net.style.transform = `translate(${nx * -30}px, ${ny * -20}px)`;
+      tilt.style.transform = `rotateY(${nx * 14}deg) rotateX(${ny * -10}deg)`;
     }, { passive: true });
-    document.addEventListener('pointerleave', () => cursor.classList.remove('on'));
-    $$('a, button').forEach((el) => {
-      el.addEventListener('pointerenter', () => cursor.classList.add('big'));
-      el.addEventListener('pointerleave', () => cursor.classList.remove('big'));
-    });
     $$('.magnetic').forEach((b) => {
       b.addEventListener('pointermove', (e) => {
         const r = b.getBoundingClientRect();
@@ -328,15 +246,15 @@
 
   function frame(t) {
     tickFlow(t);
-    if (smoothing) {
-      current += (target - current) * 0.1;
-      if (Math.abs(target - current) < 0.5) { current = target; smoothing = false; }
-      window.scrollTo(0, current);
-    }
     const y = scrollY; const dy = y - lastY;
     velocity += (dy - velocity) * 0.2; lastY = y;
-
     bar.style.transform = `scaleX(${maxScroll() > 0 ? y / maxScroll() : 0})`;
+
+    // Linha do tempo: fica azul até um pouco abaixo do meio do ecrã e marca as etapas por onde já passou
+    const tr = htrack.getBoundingClientRect();
+    const head = innerHeight * 0.55;
+    htrack.style.setProperty('--fill', `${Math.max(0, Math.min(tr.height, head - tr.top))}px`);
+    steps.forEach((st) => st.classList.toggle('passed', st.getBoundingClientRect().top + 40 < head));
 
     if (!reduce) {
       mx -= 0.6 + Math.min(Math.abs(velocity) * 0.25, 18);
@@ -353,21 +271,6 @@
         cards[i].style.transform = `scale(${1 - p * 0.06})`;
         cards[i].style.filter = `brightness(${1 - p * 0.35})`;
       }
-
-      // Percurso: a linha anda para a esquerda e fica azul até um ponto fixo do ecrã
-      if (travel > 0) {
-        const pr = path.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, -pr.top / travel));
-        const head = innerWidth * 0.42;
-        htrack.style.transform = `translate3d(${-p * travel}px,0,0)`;
-        htrack.style.setProperty('--fill', `${head + p * travel}px`);
-        steps.forEach((s) => s.classList.toggle('passed', s.getBoundingClientRect().left + 28 < head));
-      }
-    }
-
-    if (cursor) {
-      cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
-      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
     }
     requestAnimationFrame(frame);
   }
