@@ -33,7 +33,7 @@ h1, h2, h3, p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 ::selection { background: var(--blue); color: var(--cream); }
 .wrap { width: min(1320px, 100% - 2 * var(--pad)); margin-inline: auto; }
-section { position: relative; padding: clamp(96px, 14vw, 180px) 0; }
+section { position: relative; padding: clamp(56px, 7vw, 96px) 0; }
 
 .mono-label { font: 500 13px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mut); transition: color .9s var(--ease); }
 section .wrap > .mono-label:first-child, .path-head .mono-label:first-child, .off-text > .mono-label:first-child { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
