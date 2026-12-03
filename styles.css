@@ -281,15 +281,9 @@ nav a:hover, nav a.on { color: var(--cream); }
 /* Contacto */
 .contact { padding-bottom: 0; }
 .huge { font: 800 clamp(72px, 15vw, 240px)/.85 var(--sans); letter-spacing: -.06em; text-transform: uppercase; }
-.huge .line { display: inline-block; vertical-align: top; }
+.huge .line { display: inline-block; vertical-align: top; padding-right: .08em; }
 .huge .serif { font: italic 400 1.05em/.85 var(--serif); text-transform: none; letter-spacing: -.02em; }
 .contact-sub { font-size: clamp(20px, 1.7vw, 24px); color: var(--mut); max-width: 44ch; text-wrap: pretty; }
-/* "Equipa +1?": o 1 roda a partir do 0 quando o título entra */
-.ct-title .plus { color: var(--acc); padding-left: .12em; }
-.odo { display: inline-block; width: .3em; height: 1em; clip-path: inset(0 -.3em); vertical-align: -.16em; text-align: center; }
-.odo-in { display: flex; flex-direction: column; transition: transform 1.3s var(--ease) .55s; }
-.odo-in > span { display: block; height: 1em; line-height: 1em; }
-.huge.in .odo-in { transform: translateY(-50%); }
 .ct-grid { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: clamp(40px, 6vw, 96px); align-items: start; margin-top: clamp(40px, 4vw, 56px); }
 .ct-status { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 28px; font: 500 14px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
 .ct-status .dot { margin-right: 2px; }
@@ -339,7 +333,6 @@ fieldset.mail-row .mail-k { padding-top: 10px; }
   .truck, .packet { display: none; }
   .wires path { stroke-dashoffset: 0; transition: none; }
   .flow-label { opacity: 1; transition: none; }
-  .odo-in { transform: translateY(-50%); transition: none; }
 }
 
 /* Telemóvel e tablet: o percurso passa a lista vertical e os cartões deixam de empilhar */

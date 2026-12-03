@@ -122,8 +122,8 @@ window.EN = {
 
 
   "ct.kicker": "Contact",
-  "ct.t1": "Team",
-  "ct.aria": "One more for your team?",
+  "ct.t1": "Next",
+  "ct.t2": "chapter.",
   "ct.status": "Available now",
   "ct.write": "Write to me",
   "ct.to": "To",
