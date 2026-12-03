@@ -280,7 +280,7 @@ nav a:hover, nav a.on { color: var(--cream); }
 
 /* Contacto */
 .contact { padding-bottom: 0; }
-.huge { font: 800 clamp(72px, 15vw, 240px)/.85 var(--sans); letter-spacing: -.06em; text-transform: uppercase; }
+.huge { font: 800 clamp(48px, 14.5vw, 240px)/.85 var(--sans); letter-spacing: -.06em; text-transform: uppercase; }
 .huge .line { display: inline-block; vertical-align: top; padding-right: .08em; }
 .huge .serif { font: italic 400 1.05em/.85 var(--serif); text-transform: none; letter-spacing: -.02em; }
 .contact-sub { font-size: clamp(20px, 1.7vw, 24px); color: var(--mut); max-width: 44ch; text-wrap: pretty; }

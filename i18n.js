@@ -121,9 +121,7 @@ window.EN = {
   "pj.dnv.p": "The site of my service that gets small businesses in the north of Portugal onto Google, and the private dashboard behind it. It handles visit requests and payments, finds businesses without a website on a map and plans the shortest route between visits.",
 
 
-  "ct.kicker": "Contact",
-  "ct.t1": "Next",
-  "ct.t2": "chapter.",
+  "ct.t1": "Contact",
   "ct.status": "Available now",
   "ct.write": "Write to me",
   "ct.to": "To",
