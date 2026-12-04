@@ -131,7 +131,6 @@ window.EN = {
   "ct.sub": "I'm looking for a backend or full-stack team, at a product company, a consultancy or a startup. Porto, Braga or remote.",
   "ct.cv": "View my CV",
   "ct.cvdl": "Download my CV",
-  "foot": "Handmade, with no cookies or tracking.",
   "sk.kicker": "Skills",
   "sk.title": "What I work with.",
   "sk.g.lang": "Languages",
