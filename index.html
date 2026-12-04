@@ -261,7 +261,7 @@
       <div class="wrap">
         <p class="mono-label" data-i18n="flow.kicker">Como trabalho</p>
         <h2 class="big" data-split data-i18n="flow.title">Do problema a software em uso.</h2>
-        <p class="flow-sub reveal" data-i18n="flow.sub">As etapas por onde passo e o que uso em cada uma.</p>
+        <p class="flow-sub reveal" data-i18n="flow.sub">As etapas por onde passo e o que faço em cada uma.</p>
 
         <div class="flow" id="flow">
           <svg class="flow-lines" aria-hidden="true">
@@ -280,32 +280,26 @@
             <li class="node" data-node="a">
               <span class="node-n">01</span>
               <h3 data-i18n="flow.a.t">Perceber o problema</h3>
-              <p data-i18n="flow.a.p">Falo com quem vai usar e escrevo o que o sistema tem de fazer.</p>
-              <ul class="tags"><li data-i18n="flow.req">Levantamento de requisitos</li><li>UML</li><li data-i18n="flow.clients">Comunicação com clientes</li></ul>
+              <p data-i18n="flow.a.p">Antes de abrir o editor quero saber quem vai usar, o que faz hoje e onde perde tempo.</p>
+              <ul class="node-do"><li data-i18n="flow.a.1">Vejo como as pessoas trabalham hoje</li><li data-i18n="flow.a.2">Escrevo o que o sistema tem de fazer e confirmo com quem pediu</li><li data-i18n="flow.a.3">Separo o que é preciso já do que pode esperar</li></ul>
             </li>
             <li class="node" data-node="b">
               <span class="node-n">02</span>
               <h3 data-i18n="flow.b.t">Desenhar a solução</h3>
-              <p data-i18n="flow.b.p">Os dados, as camadas e a forma como as partes falam entre si.</p>
-              <ul class="tags"><li data-i18n="flow.model">Modelação de dados</li><li data-i18n="flow.layers">Arquitetura em camadas</li><li data-i18n="flow.rest">APIs REST</li><li data-i18n="flow.ds">Estruturas de dados</li><li data-i18n="flow.alg">Algoritmos</li><li data-i18n="flow.opt">Heurísticas e otimização</li></ul>
+              <p data-i18n="flow.b.p">Penso primeiro nos dados e na forma como as partes falam, porque é o que custa mais mudar depois.</p>
+              <ul class="node-do"><li data-i18n="flow.b.1">Desenho as tabelas e as ligações entre elas</li><li data-i18n="flow.b.2">Combino o formato da API antes de a programar</li><li data-i18n="flow.b.3">Escolho a solução mais simples que resolve o problema</li></ul>
             </li>
-            <li class="node node-build" data-node="c">
+            <li class="node" data-node="c">
               <span class="node-n">03</span>
               <h3 data-i18n="flow.c.t">Construir</h3>
-              <p class="tag-h">Backend</p>
-              <ul class="tags"><li>C# / ASP.NET Core</li><li>Entity Framework</li><li>Java</li><li>Node.js / Express</li><li>Python / FastAPI</li><li>OR-Tools</li><li>PHP / Laravel</li></ul>
-              <p class="tag-h" data-i18n="flow.front">Frontend e mobile</p>
-              <ul class="tags"><li>React / TypeScript</li><li>JavaScript</li><li>Angular</li><li>Flutter</li><li>Ionic</li><li>PWA</li></ul>
-              <p class="tag-h" data-i18n="flow.data">Dados</p>
-              <ul class="tags"><li>SQL Server</li><li>PostgreSQL</li><li>MongoDB</li><li>SQL</li></ul>
-              <p class="tag-h" data-i18n="flow.also">E ainda</p>
-              <ul class="tags"><li data-i18n="flow.oop">Programação orientada a objetos</li><li data-i18n="flow.jwt">Autenticação com JWT</li><li data-i18n="flow.erp">Integração com ERP</li><li data-i18n="flow.dist">Sistemas distribuídos</li><li>Multithreading</li><li>Sockets</li></ul>
+              <p data-i18n="flow.c.p">Avanço em passos pequenos, cada um a funcionar, e mostro cedo a quem pediu.</p>
+              <ul class="node-do"><li data-i18n="flow.c.1">Cada alteração explica porque foi feita</li><li data-i18n="flow.c.2">Valido os dados na interface e na API</li><li data-i18n="flow.c.3">Os erros dizem a quem usa o que fazer a seguir</li></ul>
             </li>
             <li class="node" data-node="d">
               <span class="node-n">04</span>
               <h3 data-i18n="flow.d.t">Testar</h3>
-              <p data-i18n="flow.d.p">Testes automáticos para as regras e revisão de código antes de juntar.</p>
-              <ul class="tags"><li data-i18n="flow.tests">Testes automatizados</li><li>xUnit</li><li>JUnit</li><li>Vitest</li><li>Playwright</li><li data-i18n="flow.review">Revisão de código</li></ul>
+              <p data-i18n="flow.d.p">Cada regra importante fica com um teste, para o código poder mudar sem medo.</p>
+              <ul class="node-do"><li data-i18n="flow.d.1">Testo as regras do negócio e os casos-limite</li><li data-i18n="flow.d.2">Os testes correm automaticamente a cada alteração</li><li data-i18n="flow.d.3">O código é revisto antes de entrar</li></ul>
             </li>
             <li class="decision" data-node="e">
               <div class="diamond"><span data-i18n="flow.e">Passa nos testes?</span></div>
@@ -313,17 +307,15 @@
             <li class="node" data-node="f">
               <span class="node-n">05</span>
               <h3 data-i18n="flow.f.t">Entregar</h3>
-              <p data-i18n="flow.f.p">Integração contínua até chegar a quem usa.</p>
-              <ul class="tags"><li>Git</li><li>GitHub</li><li>GitLab</li><li>GitHub Actions</li><li>GitLab CI</li><li>Docker</li><li>CI/CD</li></ul>
+              <p data-i18n="flow.f.p">Publico em versões pequenas e oiço quem usa. O que dizem volta ao início.</p>
+              <ul class="node-do"><li data-i18n="flow.f.1">Publicação automática quando os testes passam</li><li data-i18n="flow.f.2">A mesma configuração em todos os ambientes</li><li data-i18n="flow.f.3">O que quem usa diz entra na volta seguinte</li></ul>
             </li>
           </ol>
         </div>
 
         <div class="lane reveal">
           <p class="mono-label" data-i18n="flow.lane">Em todas as etapas</p>
-          <ul class="tags"><li data-i18n="flow.agile">Metodologias ágeis</li><li>Scrum</li><li data-i18n="flow.team">Trabalho em equipa</li><li data-i18n="flow.problem">Resolução de problemas</li></ul>
-          <p class="mono-label" data-i18n="flow.langs">Línguas</p>
-          <ul class="tags"><li data-i18n="flow.pt">Português, nativo</li><li data-i18n="flow.en">Inglês, B2</li></ul>
+          <p class="lane-p" data-i18n="flow.lane.p">Trabalho em ciclos curtos e falo com a equipa e com quem vai usar.</p>
         </div>
       </div>
     </section>
