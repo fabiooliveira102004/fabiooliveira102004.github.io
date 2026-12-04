@@ -44,7 +44,7 @@
     for (const el of ariaNodes) el.setAttribute('aria-label', en && window.EN[el.dataset.i18nAria] ? window.EN[el.dataset.i18nAria] : PT_ARIA.get(el));
     root.lang = en ? 'en' : 'pt';
     btn.textContent = en ? 'PT' : 'EN';
-    btn.setAttribute('aria-label', en ? 'Mudar para português' : 'Change language to English');
+    btn.setAttribute('aria-label', en ? 'PT, mudar para português' : 'EN, change language to English');
     for (const a of cvLinks) a.href = `assets/cv/CV_FabioOliveira_${en ? 'EN' : 'PT'}.pdf`;
     try { localStorage.setItem('lang', lang); } catch (_) { /* modo privado */ }
     redrawFlow();
@@ -64,6 +64,7 @@
 
   /* ---------- Entrada: o nome sobe e a foto abre, sem ecrã de carregamento ---------- */
   const enter = () => requestAnimationFrame(() => body.classList.add('loaded'));
+  requestAnimationFrame(() => body.classList.add('photo-in'));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(enter); else enter();
   setTimeout(enter, 900);
 

@@ -100,9 +100,10 @@ nav a:hover, nav a.on { color: var(--cream); }
 
 .hero-photo { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; width: clamp(220px, 25vw, 380px); position: relative; perspective: 900px; }
 .tilt { border-radius: 22px; overflow: hidden; clip-path: inset(100% 0 0 0 round 22px); transition: clip-path 1.4s .2s var(--ease), transform .6s var(--ease); box-shadow: 0 40px 80px -40px rgba(13, 15, 14, .5); }
+.tilt picture { display: block; }
 .tilt img { width: 100%; height: auto; transform: scale(1.15); transition: transform 1.8s .2s var(--ease); }
-.loaded .tilt { clip-path: inset(0 0 0 0 round 22px); }
-.loaded .tilt img { transform: scale(1); }
+.loaded .tilt, .photo-in .tilt { clip-path: inset(0 0 0 0 round 22px); }
+.loaded .tilt img, .photo-in .tilt img { transform: scale(1); }
 .badge { position: absolute; width: 128px; height: 128px; left: -64px; bottom: -40px; opacity: 0; transform: scale(.6) rotate(-40deg); transition: opacity .8s 1s, transform 1.2s 1s var(--ease); }
 .loaded .badge { opacity: 1; transform: none; }
 .badge circle { fill: var(--blue); }
@@ -284,6 +285,7 @@ nav a:hover, nav a.on { color: var(--cream); }
 .browser { width: 100%; margin: 0; border-radius: 14px; overflow: hidden; background: #15171b; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); outline: 1px solid rgba(255, 255, 255, .1); outline-offset: -1px; }
 .browser-bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: #1f2227; }
 .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .22); }
+.browser-bar b::before { content: attr(data-url); }
 .browser-bar b { margin: 0 auto; transform: translateX(-24px); font: 500 11.5px/1 var(--mono); letter-spacing: .02em; color: rgba(239, 234, 224, .7); padding: 5px 16px; border-radius: 6px; background: rgba(255, 255, 255, .07); }
 .pcard-media.phones.one { grid-template-columns: 1fr; max-width: 340px; }
 .pcard-media.phones.one video { max-height: 64vh; }

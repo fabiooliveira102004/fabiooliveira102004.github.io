@@ -24,7 +24,7 @@
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <header class="top">
-    <a class="brand" href="#inicio" aria-label="Início">
+    <a class="brand" href="#inicio">
       <span class="brand-1">Fábio</span><span class="brand-2">Oliveira</span>
     </a>
     <nav aria-label="Secções">
@@ -37,7 +37,7 @@
       <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     </nav>
     <div class="top-actions">
-      <button class="lang" id="lang" type="button" aria-label="Change language to English">EN</button>
+      <button class="lang" id="lang" type="button" aria-label="EN, change language to English">EN</button>
       <a class="lang cv-pill" data-cv href="assets/cv/CV_FabioOliveira_PT.pdf" target="_blank" rel="noopener">CV</a>
       <a class="pill" href="#contacto" data-i18n="nav.talk">Falar comigo</a>
     </div>
@@ -72,7 +72,7 @@
         </h1>
         <figure class="hero-photo">
           <div class="tilt">
-            <img src="assets/img/foto.jpg" alt="Fotografia do Fábio Oliveira" width="640" height="800" data-i18n-alt="about.photo" fetchpriority="high">
+            <picture><source srcset="assets/img/foto-400.webp 400w, assets/img/foto.webp 640w" sizes="(max-width: 1000px) min(260px, 62vw), clamp(220px, 25vw, 380px)" type="image/webp"><img src="assets/img/foto.jpg" alt="Fotografia do Fábio Oliveira" width="640" height="800" data-i18n-alt="about.photo" fetchpriority="high"></picture>
           </div>
           <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="circ" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
@@ -339,8 +339,8 @@
           </div>
           <div class="pcard-media">
             <figure class="browser" aria-hidden="true">
-              <span class="browser-bar"><i></i><i></i><i></i><b>nolaweddings.pt</b></span>
-              <video class="clip" src="assets/video/nola.mp4" poster="assets/img/nola-video.jpg" muted loop playsinline preload="none"></video>
+              <span class="browser-bar"><i></i><i></i><i></i><b data-url="nolaweddings.pt"></b></span>
+              <video class="clip" src="assets/video/nola.mp4" poster="assets/img/nola-video.webp" muted loop playsinline preload="none"></video>
             </figure>
           </div>
         </article>
@@ -354,7 +354,7 @@
             <ul class="chips"><li>ASP.NET Core</li><li>React</li><li>PWA</li></ul>
           </div>
           <div class="pcard-media phones one">
-            <video class="clip" src="assets/video/duora.mp4" poster="assets/img/duora-video.jpg" width="540" height="1170" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <video class="clip" src="assets/video/duora.mp4" poster="assets/img/duora-video.webp" width="540" height="1170" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
         </article>
 
@@ -367,7 +367,7 @@
             <ul class="chips"><li>ASP.NET Core</li><li>React</li><li>PostgreSQL</li></ul>
           </div>
           <div class="pcard-media">
-            <video class="clip duo" src="assets/video/tandio.mp4" poster="assets/img/tandio-video.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <video class="clip duo" src="assets/video/tandio.mp4" poster="assets/img/tandio-video.webp" width="1280" height="800" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
         </article>
 
@@ -381,8 +381,8 @@
           </div>
           <div class="pcard-media">
             <figure class="browser" aria-hidden="true">
-              <span class="browser-bar"><i></i><i></i><i></i><b>danasvistas.pt</b></span>
-              <video class="clip" src="assets/video/danasvistas.mp4" poster="assets/img/danasvistas.jpg" muted loop playsinline preload="none"></video>
+              <span class="browser-bar"><i></i><i></i><i></i><b data-url="danasvistas.pt"></b></span>
+              <video class="clip" src="assets/video/danasvistas.mp4" poster="assets/img/danasvistas.webp" muted loop playsinline preload="none"></video>
             </figure>
           </div>
         </article>
