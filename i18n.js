@@ -16,7 +16,6 @@ window.EN = {
   "hero.lead": "One and a half years of internships. I built the route planner and the picking app Guibox uses.",
   "hero.cta1": "See my experience",
   "hero.cta2": "View CV",
-  "hero.avail": "Available for work in Porto, Braga or remotely",
   "hero.badge": "Available · Porto · Braga · Remote · ",
 
   "about.photo": "Photo of Fábio Oliveira",
