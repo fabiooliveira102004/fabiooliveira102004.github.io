@@ -19,9 +19,8 @@ window.EN = {
   "hero.avail": "Available for work in Porto, Braga or remotely",
   "hero.badge": "Available · Porto · Braga · Remote · ",
 
-  "about.kicker": "About me",
   "about.photo": "Photo of Fábio Oliveira",
-  "about.title": "From websites to the backend.",
+  "about.title": "About me",
   "about.p1": "I'm from Vila Nova de Famalicão and graduated in Computer Engineering from the Polytechnic of Porto. I started out building websites for clients and kept moving towards what sits behind them, such as APIs, databases and ERP integration.",
   "about.off.t": "Away from code",
   "about.off": "I watch F1 and play tennis with friends.",
